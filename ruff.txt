@@ -1,0 +1,4359 @@
+﻿F401 [*] `dataclasses.field` imported but unused
+  --> analytics\analytics_engine.py:11:36
+   |
+ 9 | from __future__ import annotations
+10 |
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from decimal import Decimal
+13 | from typing import Dict, List, Optional, Sequence
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Sequence`
+  --> analytics\analytics_engine.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Dict, List, Optional, Sequence
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.execution import Execution
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> analytics\analytics_engine.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Dict, List, Optional, Sequence
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.execution import Execution
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> analytics\analytics_engine.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Dict, List, Optional, Sequence
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.execution import Execution
+   |
+
+F401 [*] `typing.Optional` imported but unused
+  --> analytics\analytics_engine.py:13:32
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Dict, List, Optional, Sequence
+   |                                ^^^^^^^^
+14 |
+15 | from exchange.domain.models.execution import Execution
+   |
+help: Remove unused import: `typing.Optional`
+
+F401 [*] `exchange.domain.models.execution.Execution` imported but unused
+  --> analytics\analytics_engine.py:15:46
+   |
+13 | from typing import Dict, List, Optional, Sequence
+14 |
+15 | from exchange.domain.models.execution import Execution
+   |                                              ^^^^^^^^^
+16 | from exchange.domain.models.trade import Trade
+   |
+help: Remove unused import: `exchange.domain.models.execution.Execution`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> analytics\analytics_engine.py:45:60
+   |
+44 |     @staticmethod
+45 |     def returns_from_pnl(pnl_series: Sequence[Decimal]) -> List[float]:
+   |                                                            ^^^^
+46 |         """Convert cumulative PnL to period returns."""
+47 |         rets: List[float] = []
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> analytics\analytics_engine.py:47:15
+   |
+45 |     def returns_from_pnl(pnl_series: Sequence[Decimal]) -> List[float]:
+46 |         """Convert cumulative PnL to period returns."""
+47 |         rets: List[float] = []
+   |               ^^^^
+48 |         prev = Decimal("0")
+49 |         for v in pnl_series:
+   |
+help: Replace with `list`
+
+UP034 [*] Avoid extraneous parentheses
+  --> analytics\analytics_engine.py:60:19
+   |
+58 |             return 0.0
+59 |         mean = sum(returns) / len(returns)
+60 |         var = sum(((r - mean) ** 2 for r in returns)) / (len(returns) - 1)
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+61 |         std = var ** 0.5
+62 |         if std == 0:
+   |
+help: Remove extraneous parentheses
+
+UP034 [*] Avoid extraneous parentheses
+  --> analytics\analytics_engine.py:73:28
+   |
+71 |         mean = sum(returns) / len(returns)
+72 |         downs = [min(0.0, r - risk_free) for r in returns]
+73 |         downside_var = sum((d ** 2 for d in downs)) / len(returns)
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^
+74 |         downside_std = downside_var ** 0.5
+75 |         if downside_std == 0:
+   |
+help: Remove extraneous parentheses
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> analytics\analytics_engine.py:145:57
+    |
+144 |     @staticmethod
+145 |     def latency_stats(latencies_us: Sequence[float]) -> Dict[str, float]:
+    |                                                         ^^^^
+146 |         """Return latency percentiles and mean."""
+147 |         if not latencies_us:
+    |
+help: Replace with `dict`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> api\rest_api.py:13:1
+   |
+11 | from dataclasses import dataclass
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType, TimeInForce
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> api\rest_api.py:13:1
+   |
+11 | from dataclasses import dataclass
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType, TimeInForce
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> api\rest_api.py:13:1
+   |
+11 | from dataclasses import dataclass
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType, TimeInForce
+   |
+
+F401 [*] `pydantic.Field` imported but unused
+  --> api\rest_api.py:21:37
+   |
+19 | try:
+20 |     from fastapi import FastAPI, HTTPException
+21 |     from pydantic import BaseModel, Field
+   |                                     ^^^^^
+22 |
+23 |     _FASTAPI_AVAILABLE = True
+   |
+help: Remove unused import: `pydantic.Field`
+
+UP045 [*] Use `X | None` for type annotations
+  --> api\rest_api.py:37:16
+   |
+35 |         order_type: str = "LIMIT"
+36 |         quantity: str
+37 |         price: Optional[str] = None
+   |                ^^^^^^^^^^^^^
+38 |         stop_price: Optional[str] = None
+39 |         time_in_force: str = "GTC"
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> api\rest_api.py:38:21
+   |
+36 |         quantity: str
+37 |         price: Optional[str] = None
+38 |         stop_price: Optional[str] = None
+   |                     ^^^^^^^^^^^^^
+39 |         time_in_force: str = "GTC"
+40 |         account_id: str
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> api\rest_api.py:41:26
+   |
+39 |         time_in_force: str = "GTC"
+40 |         account_id: str
+41 |         client_order_id: Optional[str] = None
+   |                          ^^^^^^^^^^^^^
+42 |
+43 |     class CancelRequest(BaseModel):
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> api\rest_api.py:53:37
+   |
+51 |     """Dependencies injected into the REST API."""
+52 |
+53 |     submit_order: Callable[[Order], List[Any]]
+   |                                     ^^^^
+54 |     cancel_order: Callable[[str], Optional[Any]]
+55 |     get_book: Callable[[str], Dict[str, Any]]
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+  --> api\rest_api.py:54:35
+   |
+53 |     submit_order: Callable[[Order], List[Any]]
+54 |     cancel_order: Callable[[str], Optional[Any]]
+   |                                   ^^^^^^^^^^^^^
+55 |     get_book: Callable[[str], Dict[str, Any]]
+56 |     get_trades: Callable[[str, Optional[int]], List[Any]]
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> api\rest_api.py:55:31
+   |
+53 |     submit_order: Callable[[Order], List[Any]]
+54 |     cancel_order: Callable[[str], Optional[Any]]
+55 |     get_book: Callable[[str], Dict[str, Any]]
+   |                               ^^^^
+56 |     get_trades: Callable[[str, Optional[int]], List[Any]]
+57 |     get_pnl: Callable[[str], Decimal]
+   |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+  --> api\rest_api.py:56:32
+   |
+54 |     cancel_order: Callable[[str], Optional[Any]]
+55 |     get_book: Callable[[str], Dict[str, Any]]
+56 |     get_trades: Callable[[str, Optional[int]], List[Any]]
+   |                                ^^^^^^^^^^^^^
+57 |     get_pnl: Callable[[str], Decimal]
+58 |     get_positions: Callable[[str], Dict[str, Any]]
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> api\rest_api.py:56:48
+   |
+54 |     cancel_order: Callable[[str], Optional[Any]]
+55 |     get_book: Callable[[str], Dict[str, Any]]
+56 |     get_trades: Callable[[str, Optional[int]], List[Any]]
+   |                                                ^^^^
+57 |     get_pnl: Callable[[str], Decimal]
+58 |     get_positions: Callable[[str], Dict[str, Any]]
+   |
+help: Replace with `list`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> api\rest_api.py:58:36
+   |
+56 |     get_trades: Callable[[str, Optional[int]], List[Any]]
+57 |     get_pnl: Callable[[str], Decimal]
+58 |     get_positions: Callable[[str], Dict[str, Any]]
+   |                                    ^^^^
+59 |     get_analytics: Callable[[], Dict[str, Any]]
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> api\rest_api.py:59:33
+   |
+57 |     get_pnl: Callable[[str], Decimal]
+58 |     get_positions: Callable[[str], Dict[str, Any]]
+59 |     get_analytics: Callable[[], Dict[str, Any]]
+   |                                 ^^^^
+   |
+help: Replace with `dict`
+
+UP037 [*] Remove quotes from type annotation
+  --> api\rest_api.py:75:29
+   |
+74 |         @app.post("/orders")
+75 |         def post_order(req: "OrderRequest") -> Dict[str, Any]:
+   |                             ^^^^^^^^^^^^^^
+76 |             try:
+77 |                 side = OrderSide(req.side.upper())
+   |
+help: Remove quotes
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> api\rest_api.py:75:48
+   |
+74 |         @app.post("/orders")
+75 |         def post_order(req: "OrderRequest") -> Dict[str, Any]:
+   |                                                ^^^^
+76 |             try:
+77 |                 side = OrderSide(req.side.upper())
+   |
+help: Replace with `dict`
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+  --> api\rest_api.py:81:17
+   |
+79 |                 tif = TimeInForce(req.time_in_force.upper())
+80 |             except (KeyError, ValueError) as e:
+81 |                 raise HTTPException(status_code=400, detail=f"Invalid enum: {e}")
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+82 |             order = Order(
+83 |                 symbol=req.symbol,
+   |
+
+UP037 [*] Remove quotes from type annotation
+  --> api\rest_api.py:97:31
+   |
+96 |         @app.delete("/cancel")
+97 |         def delete_order(req: "CancelRequest") -> Dict[str, Any]:
+   |                               ^^^^^^^^^^^^^^^
+98 |             removed = self.deps.cancel_order(req.order_id)
+99 |             if removed is None:
+   |
+help: Remove quotes
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> api\rest_api.py:97:51
+   |
+96 |         @app.delete("/cancel")
+97 |         def delete_order(req: "CancelRequest") -> Dict[str, Any]:
+   |                                                   ^^^^
+98 |             removed = self.deps.cancel_order(req.order_id)
+99 |             if removed is None:
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> api\rest_api.py:104:56
+    |
+103 |         @app.get("/book/{symbol}")
+104 |         def get_book(symbol: str, levels: int = 10) -> Dict[str, Any]:
+    |                                                        ^^^^
+105 |             snapshot = self.deps.get_book(symbol)
+106 |             if snapshot is None:
+    |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> api\rest_api.py:111:58
+    |
+110 |         @app.get("/trades/{symbol}")
+111 |         def get_trades(symbol: str, limit: int = 100) -> List[Any]:
+    |                                                          ^^^^
+112 |             return self.deps.get_trades(symbol, limit)
+    |
+help: Replace with `list`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> api\rest_api.py:115:41
+    |
+114 |         @app.get("/pnl/{account_id}")
+115 |         def get_pnl(account_id: str) -> Dict[str, Any]:
+    |                                         ^^^^
+116 |             return {"account_id": account_id, "pnl": str(self.deps.get_pnl(account_id))}
+    |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> api\rest_api.py:119:47
+    |
+118 |         @app.get("/positions/{account_id}")
+119 |         def get_positions(account_id: str) -> Dict[str, Any]:
+    |                                               ^^^^
+120 |             return {"account_id": account_id, "positions": self.deps.get_positions(account_id)}
+    |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> api\rest_api.py:123:32
+    |
+122 |         @app.get("/analytics")
+123 |         def get_analytics() -> Dict[str, Any]:
+    |                                ^^^^
+124 |             return self.deps.get_analytics()
+    |
+help: Replace with `dict`
+
+F401 [*] `pytest` imported but unused
+ --> benchmarks\test_benchmarks.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from analytics.analytics_engine import AnalyticsEngine
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `typing.Optional` imported but unused
+  --> cli\quantx_cli.py:10:20
+   |
+ 8 | from __future__ import annotations
+ 9 |
+10 | from typing import Optional
+   |                    ^^^^^^^^
+11 |
+12 | # Typer is optional at import time for headless environments.
+   |
+help: Remove unused import: `typing.Optional`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> config\config_loader.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from __future__ import annotations
+ 9 | |
+10 | | from dataclasses import dataclass, field
+11 | | from decimal import Decimal
+12 | | from typing import Dict, List, Optional
+13 | |
+14 | | from pydantic import BaseModel, Field
+15 | |
+16 | | from latency.latency_models import LatencyProfile
+17 | | from risk.risk_engine import RiskLimits
+   | |_______________________________________^
+   |
+help: Organize imports
+
+F401 [*] `dataclasses.dataclass` imported but unused
+  --> config\config_loader.py:10:25
+   |
+ 8 | from __future__ import annotations
+ 9 |
+10 | from dataclasses import dataclass, field
+   |                         ^^^^^^^^^
+11 | from decimal import Decimal
+12 | from typing import Dict, List, Optional
+   |
+help: Remove unused import
+
+F401 [*] `dataclasses.field` imported but unused
+  --> config\config_loader.py:10:36
+   |
+ 8 | from __future__ import annotations
+ 9 |
+10 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+11 | from decimal import Decimal
+12 | from typing import Dict, List, Optional
+   |
+help: Remove unused import
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> config\config_loader.py:12:1
+   |
+10 | from dataclasses import dataclass, field
+11 | from decimal import Decimal
+12 | from typing import Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from pydantic import BaseModel, Field
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> config\config_loader.py:12:1
+   |
+10 | from dataclasses import dataclass, field
+11 | from decimal import Decimal
+12 | from typing import Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from pydantic import BaseModel, Field
+   |
+
+F401 [*] `risk.risk_engine.RiskLimits` imported but unused
+  --> config\config_loader.py:17:30
+   |
+16 | from latency.latency_models import LatencyProfile
+17 | from risk.risk_engine import RiskLimits
+   |                              ^^^^^^^^^^
+   |
+help: Remove unused import: `risk.risk_engine.RiskLimits`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> config\config_loader.py:49:13
+   |
+47 |     symbol: str
+48 |     account_id: str
+49 |     params: Dict[str, object] = Field(default_factory=dict)
+   |             ^^^^
+50 |     enabled: bool = True
+   |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+  --> config\config_loader.py:75:11
+   |
+73 |     matching_jitter_us: float = 10.0
+74 |     packet_loss_prob: float = 0.0
+75 |     seed: Optional[int] = None
+   |           ^^^^^^^^^^^^^
+76 |
+77 |     def to_profile(self) -> LatencyProfile:
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> config\config_loader.py:103:13
+    |
+101 |     """Top-level simulation configuration."""
+102 |
+103 |     assets: List[AssetConfig] = Field(default_factory=list)
+    |             ^^^^
+104 |     exchange: ExchangeConfig = Field(default_factory=ExchangeConfig)
+105 |     strategies: List[StrategyConfig] = Field(default_factory=list)
+    |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> config\config_loader.py:105:17
+    |
+103 |     assets: List[AssetConfig] = Field(default_factory=list)
+104 |     exchange: ExchangeConfig = Field(default_factory=ExchangeConfig)
+105 |     strategies: List[StrategyConfig] = Field(default_factory=list)
+    |                 ^^^^
+106 |     risk: List[RiskConfig] = Field(default_factory=list)
+107 |     latency: LatencyConfig = Field(default_factory=LatencyConfig)
+    |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> config\config_loader.py:106:11
+    |
+104 |     exchange: ExchangeConfig = Field(default_factory=ExchangeConfig)
+105 |     strategies: List[StrategyConfig] = Field(default_factory=list)
+106 |     risk: List[RiskConfig] = Field(default_factory=list)
+    |           ^^^^
+107 |     latency: LatencyConfig = Field(default_factory=LatencyConfig)
+108 |     dashboard: DashboardConfig = Field(default_factory=DashboardConfig)
+    |
+help: Replace with `list`
+
+UP015 [*] Unnecessary mode argument
+   --> config\config_loader.py:116:21
+    |
+114 |     import yaml
+115 |
+116 |     with open(path, "r") as fh:
+    |                     ^^^
+117 |         raw = yaml.safe_load(fh)
+118 |     return SimulationConfig(**raw)
+    |
+help: Remove mode argument
+
+F401 [*] `dataclasses.field` imported but unused
+  --> dashboard\dashboard_app.py:11:36
+   |
+ 9 | from __future__ import annotations
+10 |
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> dashboard\dashboard_app.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | import numpy as np
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> dashboard\dashboard_app.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | import numpy as np
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> dashboard\dashboard_app.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | import numpy as np
+   |
+
+F401 [*] `typing.Dict` imported but unused
+  --> dashboard\dashboard_app.py:13:35
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Callable, Dict, List, Optional
+   |                                   ^^^^
+14 |
+15 | import numpy as np
+   |
+help: Remove unused import: `typing.Dict`
+
+F401 [*] `numpy` imported but unused
+  --> dashboard\dashboard_app.py:15:17
+   |
+13 | from typing import Any, Callable, Dict, List, Optional
+14 |
+15 | import numpy as np
+   |                 ^^
+16 |
+17 | # Dash / Plotly are optional at import time for headless environments.
+   |
+help: Remove unused import: `numpy`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> dashboard\dashboard_app.py:19:5
+   |
+17 |   # Dash / Plotly are optional at import time for headless environments.
+18 |   try:
+19 | /     from dash import Dash, dcc, html
+20 | |     from dash.dependencies import Input, Output
+21 | |     import plotly.graph_objects as go
+   | |_____________________________________^
+22 |
+23 |       _DASH_AVAILABLE = True
+   |
+help: Organize imports
+
+UP045 [*] Use `X | None` for type annotations
+  --> dashboard\dashboard_app.py:39:26
+   |
+37 |     """Snapshot provider interface the dashboard polls."""
+38 |
+39 |     get_l1: Callable[[], Optional[dict]] = lambda: None
+   |                          ^^^^^^^^^^^^^^
+40 |     get_l2: Callable[[int], Optional[dict]] = lambda n: None
+41 |     get_tape: Callable[[int], List[dict]] = lambda n: []
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> dashboard\dashboard_app.py:40:29
+   |
+39 |     get_l1: Callable[[], Optional[dict]] = lambda: None
+40 |     get_l2: Callable[[int], Optional[dict]] = lambda n: None
+   |                             ^^^^^^^^^^^^^^
+41 |     get_tape: Callable[[int], List[dict]] = lambda n: []
+42 |     get_pnl: Callable[[], Decimal] = lambda: Decimal("0")
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> dashboard\dashboard_app.py:41:31
+   |
+39 |     get_l1: Callable[[], Optional[dict]] = lambda: None
+40 |     get_l2: Callable[[int], Optional[dict]] = lambda n: None
+41 |     get_tape: Callable[[int], List[dict]] = lambda n: []
+   |                               ^^^^
+42 |     get_pnl: Callable[[], Decimal] = lambda: Decimal("0")
+43 |     get_inventory: Callable[[], Decimal] = lambda: Decimal("0")
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> dashboard\dashboard_app.py:44:33
+   |
+42 |     get_pnl: Callable[[], Decimal] = lambda: Decimal("0")
+43 |     get_inventory: Callable[[], Decimal] = lambda: Decimal("0")
+44 |     get_latencies: Callable[[], List[float]] = lambda: []
+   |                                 ^^^^
+45 |     get_ohlcv: Callable[[], List[dict]] = lambda: []
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> dashboard\dashboard_app.py:45:29
+   |
+43 |     get_inventory: Callable[[], Decimal] = lambda: Decimal("0")
+44 |     get_latencies: Callable[[], List[float]] = lambda: []
+45 |     get_ohlcv: Callable[[], List[dict]] = lambda: []
+   |                             ^^^^
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+  --> dashboard\dashboard_app.py:54:19
+   |
+52 |         self.feed = feed
+53 |         self.title = title
+54 |         self.app: Optional[Any] = None
+   |                   ^^^^^^^^^^^^^
+55 |         if _DASH_AVAILABLE:
+56 |             self._build()
+   |
+help: Convert to `X | None`
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:122:78
+    |
+120 |             prices = [float(p) for p, _ in bids]
+121 |             sizes = [float(s) for _, s in bids]
+122 |             fig.add_trace(go.Scatter(x=prices, y=sizes, fill="tozeroy", line=dict(color=BID_COLOR), name="Bids"))
+    |                                                                              ^^^^^^^^^^^^^^^^^^^^^
+123 |         if asks:
+124 |             prices = [float(p) for p, _ in asks]
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:126:78
+    |
+124 |             prices = [float(p) for p, _ in asks]
+125 |             sizes = [float(s) for _, s in asks]
+126 |             fig.add_trace(go.Scatter(x=prices, y=sizes, fill="tozeroy", line=dict(color=ASK_COLOR), name="Asks"))
+    |                                                                              ^^^^^^^^^^^^^^^^^^^^^
+127 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+128 |         return fig
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:127:80
+    |
+125 |             sizes = [float(s) for _, s in asks]
+126 |             fig.add_trace(go.Scatter(x=prices, y=sizes, fill="tozeroy", line=dict(color=ASK_COLOR), name="Asks"))
+127 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+    |                                                                                ^^^^^^^^^^^^^^^^^^^^^
+128 |         return fig
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:142:80
+    |
+140 |                 )
+141 |             )
+142 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+    |                                                                                ^^^^^^^^^^^^^^^^^^^^^
+143 |         return fig
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:150:67
+    |
+148 |         if tape:
+149 |             prices = [float(t["price"]) for t in tape]
+150 |             fig.add_trace(go.Scatter(y=prices, mode="lines", line=dict(color=ACCENT)))
+    |                                                                   ^^^^^^^^^^^^^^^^^^
+151 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+152 |         return fig
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:151:80
+    |
+149 |             prices = [float(t["price"]) for t in tape]
+150 |             fig.add_trace(go.Scatter(y=prices, mode="lines", line=dict(color=ACCENT)))
+151 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+    |                                                                                ^^^^^^^^^^^^^^^^^^^^^
+152 |         return fig
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> dashboard\dashboard_app.py:159:80
+    |
+157 |         if lats:
+158 |             fig.add_trace(go.Histogram(x=lats, marker_color=ACCENT))
+159 |         fig.update_layout(paper_bgcolor=DARK_PAPER, plot_bgcolor=DARK_BG, font=dict(color="#c9d1d9"))
+    |                                                                                ^^^^^^^^^^^^^^^^^^^^^
+160 |         return fig
+    |
+help: Rewrite as a literal
+
+F401 [*] `decimal.Decimal` imported but unused
+  --> examples\basic_simulation.py:9:21
+   |
+ 7 | from __future__ import annotations
+ 8 |
+ 9 | from decimal import Decimal
+   |                     ^^^^^^^
+10 |
+11 | from config.config_loader import default_config
+   |
+help: Remove unused import: `decimal.Decimal`
+
+F401 [*] `dataclasses.field` imported but unused
+  --> exchange\core\exchange.py:11:36
+   |
+10 | import threading
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from datetime import datetime, timezone
+13 | from decimal import Decimal
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> exchange\core\exchange.py:14:1
+   |
+12 | from datetime import datetime, timezone
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from exchange.domain.models.enums import MarketStatus, OrderStatus, OrderType
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> exchange\core\exchange.py:14:1
+   |
+12 | from datetime import datetime, timezone
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from exchange.domain.models.enums import MarketStatus, OrderStatus, OrderType
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> exchange\core\exchange.py:14:1
+   |
+12 | from datetime import datetime, timezone
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from exchange.domain.models.enums import MarketStatus, OrderStatus, OrderType
+   |
+
+F401 [*] `orderbook.models.order_book.LimitOrderBook` imported but unused
+  --> exchange\core\exchange.py:21:41
+   |
+19 | from exchange.domain.models.trade import Trade
+20 | from matching.matching_engine import MatchingEngine
+21 | from orderbook.models.order_book import LimitOrderBook
+   |                                         ^^^^^^^^^^^^^^
+   |
+help: Remove unused import: `orderbook.models.order_book.LimitOrderBook`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\core\exchange.py:43:19
+   |
+41 |     def __init__(
+42 |         self,
+43 |         on_event: Optional[Callable[[MarketEvent], None]] = None,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |         on_trade: Optional[Callable[[Trade], None]] = None,
+45 |     ) -> None:
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\core\exchange.py:44:19
+   |
+42 |         self,
+43 |         on_event: Optional[Callable[[MarketEvent], None]] = None,
+44 |         on_trade: Optional[Callable[[Trade], None]] = None,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+45 |     ) -> None:
+46 |         self._engines: Dict[str, MatchingEngine] = {}
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\core\exchange.py:46:24
+   |
+44 |         on_trade: Optional[Callable[[Trade], None]] = None,
+45 |     ) -> None:
+46 |         self._engines: Dict[str, MatchingEngine] = {}
+   |                        ^^^^
+47 |         self._configs: Dict[str, SymbolConfig] = {}
+48 |         self._status: MarketStatus = MarketStatus.PRE_OPEN
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\core\exchange.py:47:24
+   |
+45 |     ) -> None:
+46 |         self._engines: Dict[str, MatchingEngine] = {}
+47 |         self._configs: Dict[str, SymbolConfig] = {}
+   |                        ^^^^
+48 |         self._status: MarketStatus = MarketStatus.PRE_OPEN
+49 |         self._status_lock = threading.RLock()
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\core\exchange.py:52:33
+   |
+50 |         self._on_event = on_event
+51 |         self._on_trade = on_trade
+52 |         self._last_trade_price: Dict[str, Decimal] = {}
+   |                                 ^^^^
+53 |         self._session_open_price: Dict[str, Decimal] = {}
+54 |         self._lock = threading.RLock()
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\core\exchange.py:53:35
+   |
+51 |         self._on_trade = on_trade
+52 |         self._last_trade_price: Dict[str, Decimal] = {}
+53 |         self._session_open_price: Dict[str, Decimal] = {}
+   |                                   ^^^^
+54 |         self._lock = threading.RLock()
+   |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\core\exchange.py:70:42
+   |
+68 |             self._engines[config.symbol] = engine
+69 |
+70 |     def get_engine(self, symbol: str) -> Optional[MatchingEngine]:
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+71 |         """Return matching engine for a symbol."""
+72 |         return self._engines.get(symbol)
+   |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\core\exchange.py:91:44
+   |
+89 |                     event_type=MarketEventType.STATUS_CHANGE,
+90 |                     status=status,
+91 |                     timestamp=datetime.now(timezone.utc),
+   |                                            ^^^^^^^^^^^^
+92 |                 )
+93 |             )
+   |
+help: Convert to `datetime.UTC` alias
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> exchange\core\exchange.py:122:45
+    |
+120 |     # Order submission with validation
+121 |     # ------------------------------------------------------------------ #
+122 |     def submit_order(self, order: Order) -> List[Trade]:
+    |                                             ^^^^
+123 |         """Validate and route an order to its matching engine."""
+124 |         errors = self.validate_order(order)
+    |
+help: Replace with `list`
+
+F841 Local variable `rejected` is assigned to but never used
+   --> exchange\core\exchange.py:126:13
+    |
+124 |         errors = self.validate_order(order)
+125 |         if errors:
+126 |             rejected = order.model_copy(update={"status": OrderStatus.REJECTED})
+    |             ^^^^^^^^
+127 |             if self._on_event:
+128 |                 self._on_event(
+    |
+help: Remove assignment to unused variable `rejected`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> exchange\core\exchange.py:133:48
+    |
+131 |                         symbol=order.symbol,
+132 |                         order_id=order.order_id,
+133 |                         timestamp=datetime.now(timezone.utc),
+    |                                                ^^^^^^^^^^^^
+134 |                         metadata={"errors": errors},
+135 |                     )
+    |
+help: Convert to `datetime.UTC` alias
+
+UP017 [*] Use `datetime.UTC` alias
+   --> exchange\core\exchange.py:153:44
+    |
+151 |                     symbol=order.symbol,
+152 |                     order_id=order.order_id,
+153 |                     timestamp=datetime.now(timezone.utc),
+    |                                            ^^^^^^^^^^^^
+154 |                 )
+155 |             )
+    |
+help: Convert to `datetime.UTC` alias
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> exchange\core\exchange.py:162:47
+    |
+160 |         return trades
+161 |
+162 |     def validate_order(self, order: Order) -> List[str]:
+    |                                               ^^^^
+163 |         """Return list of validation errors (empty if valid)."""
+164 |         errors: List[str] = []
+    |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> exchange\core\exchange.py:164:17
+    |
+162 |     def validate_order(self, order: Order) -> List[str]:
+163 |         """Return list of validation errors (empty if valid)."""
+164 |         errors: List[str] = []
+    |                 ^^^^
+165 |         cfg = self._configs.get(order.symbol)
+166 |         if cfg is None:
+    |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> exchange\core\exchange.py:188:51
+    |
+186 |         return errors
+187 |
+188 |     def _handle_stop_order(self, order: Order) -> List[Trade]:
+    |                                                   ^^^^
+189 |         """Store stop order; trigger logic handled by strategy/risk layer."""
+190 |         # For simplicity, convert to market if last price already past stop
+    |
+help: Replace with `list`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> exchange\core\exchange.py:225:48
+    |
+223 |                         symbol=symbol,
+224 |                         price=last,
+225 |                         timestamp=datetime.now(timezone.utc),
+    |                                                ^^^^^^^^^^^^
+226 |                         metadata={"move_pct": float(move)},
+227 |                     )
+    |
+help: Convert to `datetime.UTC` alias
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> exchange\domain\models\account.py:7:1
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Dict
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+8 | from uuid import uuid4
+  |
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\domain\models\account.py:32:16
+   |
+30 |     name: str = Field(default="")
+31 |     cash_balance: Decimal = Field(default=Decimal("0"))
+32 |     positions: Dict[str, Position] = Field(default_factory=dict)
+   |                ^^^^
+33 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+34 |     initial_balance: Decimal = Field(default=Decimal("0"))
+   |
+help: Replace with `dict`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\account.py:33:71
+   |
+31 |     cash_balance: Decimal = Field(default=Decimal("0"))
+32 |     positions: Dict[str, Position] = Field(default_factory=dict)
+33 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                       ^^^^^^^^^^^^
+34 |     initial_balance: Decimal = Field(default=Decimal("0"))
+   |
+help: Convert to `datetime.UTC` alias
+
+UP042 Class OrderSide inherits from both `str` and `enum.Enum`
+ --> exchange\domain\models\enums.py:8:7
+  |
+8 | class OrderSide(str, Enum):
+  |       ^^^^^^^^^
+9 |     """Order side (buy or sell)."""
+  |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class OrderType inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:15:7
+   |
+15 | class OrderType(str, Enum):
+   |       ^^^^^^^^^
+16 |     """Order type classification."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class TimeInForce inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:26:7
+   |
+26 | class TimeInForce(str, Enum):
+   |       ^^^^^^^^^^^
+27 |     """Time in force specification."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class OrderStatus inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:36:7
+   |
+36 | class OrderStatus(str, Enum):
+   |       ^^^^^^^^^^^
+37 |     """Order status after processing."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class MarketStatus inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:48:7
+   |
+48 | class MarketStatus(str, Enum):
+   |       ^^^^^^^^^^^^
+49 |     """Exchange market status."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class TradeSide inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:59:7
+   |
+59 | class TradeSide(str, Enum):
+   |       ^^^^^^^^^
+60 |     """Trade aggressor side."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class Exchange inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:67:7
+   |
+67 | class Exchange(str, Enum):
+   |       ^^^^^^^^
+68 |     """Supported exchanges."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP042 Class AssetClass inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\enums.py:76:7
+   |
+76 | class AssetClass(str, Enum):
+   |       ^^^^^^^^^^
+77 |     """Asset class classification."""
+   |
+help: Inherit from `enum.StrEnum`
+
+F401 [*] `typing.Optional` imported but unused
+ --> exchange\domain\models\execution.py:7:20
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Optional
+  |                    ^^^^^^^^
+8 | from uuid import uuid4
+  |
+help: Remove unused import: `typing.Optional`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\execution.py:42:70
+   |
+40 |     fee: Decimal = Field(default=Decimal("0"))
+41 |     account_id: str
+42 |     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                      ^^^^^^^^^^^^
+43 |     trade_id: str
+44 |     liquidity_flag: str = Field(default="taker")
+   |
+help: Convert to `datetime.UTC` alias
+
+F401 [*] `exchange.domain.models.enums.TradeSide` imported but unused
+  --> exchange\domain\models\market_event.py:13:67
+   |
+11 | from pydantic import BaseModel, Field
+12 |
+13 | from exchange.domain.models.enums import MarketStatus, OrderSide, TradeSide
+   |                                                                   ^^^^^^^^^
+   |
+help: Remove unused import: `exchange.domain.models.enums.TradeSide`
+
+UP042 Class MarketEventType inherits from both `str` and `enum.Enum`
+  --> exchange\domain\models\market_event.py:16:7
+   |
+16 | class MarketEventType(str, Enum):
+   |       ^^^^^^^^^^^^^^^
+17 |     """Types of market events emitted by the exchange."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:63:13
+   |
+61 |     event_id: str = Field(default_factory=lambda: str(uuid4()))
+62 |     event_type: MarketEventType
+63 |     symbol: Optional[str] = None
+   |             ^^^^^^^^^^^^^
+64 |     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+65 |     sequence: int = Field(default=0)
+   |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\market_event.py:64:70
+   |
+62 |     event_type: MarketEventType
+63 |     symbol: Optional[str] = None
+64 |     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                      ^^^^^^^^^^^^
+65 |     sequence: int = Field(default=0)
+66 |     order_id: Optional[str] = None
+   |
+help: Convert to `datetime.UTC` alias
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:66:15
+   |
+64 |     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+65 |     sequence: int = Field(default=0)
+66 |     order_id: Optional[str] = None
+   |               ^^^^^^^^^^^^^
+67 |     trade_id: Optional[str] = None
+68 |     price: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:67:15
+   |
+65 |     sequence: int = Field(default=0)
+66 |     order_id: Optional[str] = None
+67 |     trade_id: Optional[str] = None
+   |               ^^^^^^^^^^^^^
+68 |     price: Optional[Decimal] = None
+69 |     quantity: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:68:12
+   |
+66 |     order_id: Optional[str] = None
+67 |     trade_id: Optional[str] = None
+68 |     price: Optional[Decimal] = None
+   |            ^^^^^^^^^^^^^^^^^
+69 |     quantity: Optional[Decimal] = None
+70 |     side: Optional[OrderSide] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:69:15
+   |
+67 |     trade_id: Optional[str] = None
+68 |     price: Optional[Decimal] = None
+69 |     quantity: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+70 |     side: Optional[OrderSide] = None
+71 |     bid: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:70:11
+   |
+68 |     price: Optional[Decimal] = None
+69 |     quantity: Optional[Decimal] = None
+70 |     side: Optional[OrderSide] = None
+   |           ^^^^^^^^^^^^^^^^^^^
+71 |     bid: Optional[Decimal] = None
+72 |     ask: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:71:10
+   |
+69 |     quantity: Optional[Decimal] = None
+70 |     side: Optional[OrderSide] = None
+71 |     bid: Optional[Decimal] = None
+   |          ^^^^^^^^^^^^^^^^^
+72 |     ask: Optional[Decimal] = None
+73 |     bid_size: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:72:10
+   |
+70 |     side: Optional[OrderSide] = None
+71 |     bid: Optional[Decimal] = None
+72 |     ask: Optional[Decimal] = None
+   |          ^^^^^^^^^^^^^^^^^
+73 |     bid_size: Optional[Decimal] = None
+74 |     ask_size: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:73:15
+   |
+71 |     bid: Optional[Decimal] = None
+72 |     ask: Optional[Decimal] = None
+73 |     bid_size: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+74 |     ask_size: Optional[Decimal] = None
+75 |     status: Optional[MarketStatus] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:74:15
+   |
+72 |     ask: Optional[Decimal] = None
+73 |     bid_size: Optional[Decimal] = None
+74 |     ask_size: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+75 |     status: Optional[MarketStatus] = None
+76 |     metadata: dict = Field(default_factory=dict)
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\market_event.py:75:13
+   |
+73 |     bid_size: Optional[Decimal] = None
+74 |     ask_size: Optional[Decimal] = None
+75 |     status: Optional[MarketStatus] = None
+   |             ^^^^^^^^^^^^^^^^^^^^^^
+76 |     metadata: dict = Field(default_factory=dict)
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:48:12
+   |
+46 |     order_type: OrderType
+47 |     quantity: Decimal = Field(..., gt=0)
+48 |     price: Optional[Decimal] = None
+   |            ^^^^^^^^^^^^^^^^^
+49 |     stop_price: Optional[Decimal] = None
+50 |     time_in_force: TimeInForce = TimeInForce.GTC
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:49:17
+   |
+47 |     quantity: Decimal = Field(..., gt=0)
+48 |     price: Optional[Decimal] = None
+49 |     stop_price: Optional[Decimal] = None
+   |                 ^^^^^^^^^^^^^^^^^
+50 |     time_in_force: TimeInForce = TimeInForce.GTC
+51 |     status: OrderStatus = OrderStatus.NEW
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:53:21
+   |
+51 |     status: OrderStatus = OrderStatus.NEW
+52 |     filled_quantity: Decimal = Field(default=Decimal("0"))
+53 |     avg_fill_price: Optional[Decimal] = None
+   |                     ^^^^^^^^^^^^^^^^^
+54 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+55 |     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\order.py:54:71
+   |
+52 |     filled_quantity: Decimal = Field(default=Decimal("0"))
+53 |     avg_fill_price: Optional[Decimal] = None
+54 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                       ^^^^^^^^^^^^
+55 |     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+56 |     account_id: str
+   |
+help: Convert to `datetime.UTC` alias
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\order.py:55:71
+   |
+53 |     avg_fill_price: Optional[Decimal] = None
+54 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+55 |     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                       ^^^^^^^^^^^^
+56 |     account_id: str
+57 |     client_order_id: Optional[str] = None
+   |
+help: Convert to `datetime.UTC` alias
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:57:22
+   |
+55 |     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+56 |     account_id: str
+57 |     client_order_id: Optional[str] = None
+   |                      ^^^^^^^^^^^^^
+58 |
+59 |     @field_validator("symbol")
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:66:33
+   |
+64 |     @field_validator("price", "stop_price")
+65 |     @classmethod
+66 |     def _validate_price(cls, v: Optional[Decimal]) -> Optional[Decimal]:
+   |                                 ^^^^^^^^^^^^^^^^^
+67 |         if v is not None and v <= 0:
+68 |             raise ValueError("Price must be positive")
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> exchange\domain\models\order.py:66:55
+   |
+64 |     @field_validator("price", "stop_price")
+65 |     @classmethod
+66 |     def _validate_price(cls, v: Optional[Decimal]) -> Optional[Decimal]:
+   |                                                       ^^^^^^^^^^^^^^^^^
+67 |         if v is not None and v <= 0:
+68 |             raise ValueError("Price must be positive")
+   |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+  --> exchange\domain\models\order.py:72:46
+   |
+71 |     @model_validator(mode="after")
+72 |     def _validate_order_consistency(self) -> "Order":
+   |                                              ^^^^^^^
+73 |         """Validate order invariants based on type."""
+74 |         if self.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT) and self.price is None:
+   |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:102:34
+    |
+100 |         )
+101 |
+102 |     def effective_price(self) -> Optional[Decimal]:
+    |                                  ^^^^^^^^^^^^^^^^^
+103 |         """Price used for matching (limit price if present, else None)."""
+104 |         return self.price
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:115:26
+    |
+113 |         account_id: str,
+114 |         time_in_force: TimeInForce = TimeInForce.GTC,
+115 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+116 |     ) -> "Order":
+117 |         """Factory for a standard limit order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:116:10
+    |
+114 |         time_in_force: TimeInForce = TimeInForce.GTC,
+115 |         client_order_id: Optional[str] = None,
+116 |     ) -> "Order":
+    |          ^^^^^^^
+117 |         """Factory for a standard limit order."""
+118 |         return cls(
+    |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:136:26
+    |
+134 |         quantity: Decimal,
+135 |         account_id: str,
+136 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+137 |     ) -> "Order":
+138 |         """Factory for a market order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:137:10
+    |
+135 |         account_id: str,
+136 |         client_order_id: Optional[str] = None,
+137 |     ) -> "Order":
+    |          ^^^^^^^
+138 |         """Factory for a market order."""
+139 |         return cls(
+    |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:154:16
+    |
+152 |         side: OrderSide,
+153 |         quantity: Decimal,
+154 |         price: Optional[Decimal],
+    |                ^^^^^^^^^^^^^^^^^
+155 |         account_id: str,
+156 |         client_order_id: Optional[str] = None,
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:156:26
+    |
+154 |         price: Optional[Decimal],
+155 |         account_id: str,
+156 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+157 |     ) -> "Order":
+158 |         """Factory for Immediate-Or-Cancel order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:157:10
+    |
+155 |         account_id: str,
+156 |         client_order_id: Optional[str] = None,
+157 |     ) -> "Order":
+    |          ^^^^^^^
+158 |         """Factory for Immediate-Or-Cancel order."""
+159 |         return cls(
+    |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:176:16
+    |
+174 |         side: OrderSide,
+175 |         quantity: Decimal,
+176 |         price: Optional[Decimal],
+    |                ^^^^^^^^^^^^^^^^^
+177 |         account_id: str,
+178 |         client_order_id: Optional[str] = None,
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:178:26
+    |
+176 |         price: Optional[Decimal],
+177 |         account_id: str,
+178 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+179 |     ) -> "Order":
+180 |         """Factory for Fill-Or-Kill order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:179:10
+    |
+177 |         account_id: str,
+178 |         client_order_id: Optional[str] = None,
+179 |     ) -> "Order":
+    |          ^^^^^^^
+180 |         """Factory for Fill-Or-Kill order."""
+181 |         return cls(
+    |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:200:26
+    |
+198 |         stop_price: Decimal,
+199 |         account_id: str,
+200 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+201 |     ) -> "Order":
+202 |         """Factory for stop order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:201:10
+    |
+199 |         account_id: str,
+200 |         client_order_id: Optional[str] = None,
+201 |     ) -> "Order":
+    |          ^^^^^^^
+202 |         """Factory for stop order."""
+203 |         return cls(
+    |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> exchange\domain\models\order.py:222:26
+    |
+220 |         price: Decimal,
+221 |         account_id: str,
+222 |         client_order_id: Optional[str] = None,
+    |                          ^^^^^^^^^^^^^
+223 |     ) -> "Order":
+224 |         """Factory for stop-limit order."""
+    |
+help: Convert to `X | None`
+
+UP037 [*] Remove quotes from type annotation
+   --> exchange\domain\models\order.py:223:10
+    |
+221 |         account_id: str,
+222 |         client_order_id: Optional[str] = None,
+223 |     ) -> "Order":
+    |          ^^^^^^^
+224 |         """Factory for stop-limit order."""
+225 |         return cls(
+    |
+help: Remove quotes
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> exchange\domain\models\portfolio.py:7:1
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Dict, List
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8 | from uuid import uuid4
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> exchange\domain\models\portfolio.py:7:1
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Dict, List
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8 | from uuid import uuid4
+  |
+
+F401 [*] `typing.List` imported but unused
+ --> exchange\domain\models\portfolio.py:7:26
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Dict, List
+  |                          ^^^^
+8 | from uuid import uuid4
+  |
+help: Remove unused import: `typing.List`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\domain\models\portfolio.py:31:15
+   |
+29 |     portfolio_id: str = Field(default_factory=lambda: str(uuid4()))
+30 |     name: str = Field(default="")
+31 |     accounts: Dict[str, Account] = Field(default_factory=dict)
+   |               ^^^^
+32 |     base_currency: str = Field(default="USD")
+33 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |
+help: Replace with `dict`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\portfolio.py:33:71
+   |
+31 |     accounts: Dict[str, Account] = Field(default_factory=dict)
+32 |     base_currency: str = Field(default="USD")
+33 |     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                       ^^^^^^^^^^^^
+34 |
+35 |     @property
+   |
+help: Convert to `datetime.UTC` alias
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\domain\models\portfolio.py:51:38
+   |
+50 |     @property
+51 |     def aggregate_positions(self) -> Dict[str, Position]:
+   |                                      ^^^^
+52 |         """Combined positions across all accounts by symbol."""
+53 |         agg: Dict[str, Position] = {}
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> exchange\domain\models\portfolio.py:53:14
+   |
+51 |     def aggregate_positions(self) -> Dict[str, Position]:
+52 |         """Combined positions across all accounts by symbol."""
+53 |         agg: Dict[str, Position] = {}
+   |              ^^^^
+54 |         for acct in self.accounts.values():
+55 |             for sym, pos in acct.positions.items():
+   |
+help: Replace with `dict`
+
+F401 [*] `typing.Optional` imported but unused
+ --> exchange\domain\models\trade.py:7:20
+  |
+5 | from datetime import datetime, timezone
+6 | from decimal import Decimal
+7 | from typing import Optional
+  |                    ^^^^^^^^
+8 | from uuid import uuid4
+  |
+help: Remove unused import: `typing.Optional`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> exchange\domain\models\trade.py:43:70
+   |
+41 |     buy_account_id: str
+42 |     sell_account_id: str
+43 |     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                      ^^^^^^^^^^^^
+44 |     sequence: int = Field(default=0)
+   |
+help: Convert to `datetime.UTC` alias
+
+F401 [*] `dataclasses.field` imported but unused
+  --> execution\execution_handler.py:11:36
+   |
+10 | import threading
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from decimal import Decimal
+13 | from typing import Callable, Dict, List, Optional
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> execution\execution_handler.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.account import Account
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> execution\execution_handler.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.account import Account
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> execution\execution_handler.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.account import Account
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> execution\execution_handler.py:41:19
+   |
+39 |     def __init__(
+40 |         self,
+41 |         accounts: Optional[Dict[str, Account]] = None,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+42 |         on_report: Optional[Callable[[ExecutionReport], None]] = None,
+43 |         on_execution: Optional[Callable[[Execution], None]] = None,
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> execution\execution_handler.py:41:28
+   |
+39 |     def __init__(
+40 |         self,
+41 |         accounts: Optional[Dict[str, Account]] = None,
+   |                            ^^^^
+42 |         on_report: Optional[Callable[[ExecutionReport], None]] = None,
+43 |         on_execution: Optional[Callable[[Execution], None]] = None,
+   |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+  --> execution\execution_handler.py:42:20
+   |
+40 |         self,
+41 |         accounts: Optional[Dict[str, Account]] = None,
+42 |         on_report: Optional[Callable[[ExecutionReport], None]] = None,
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+43 |         on_execution: Optional[Callable[[Execution], None]] = None,
+44 |     ) -> None:
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> execution\execution_handler.py:43:23
+   |
+41 |         accounts: Optional[Dict[str, Account]] = None,
+42 |         on_report: Optional[Callable[[ExecutionReport], None]] = None,
+43 |         on_execution: Optional[Callable[[Execution], None]] = None,
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     ) -> None:
+45 |         self.accounts: Dict[str, Account] = accounts or {}
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> execution\execution_handler.py:45:24
+   |
+43 |         on_execution: Optional[Callable[[Execution], None]] = None,
+44 |     ) -> None:
+45 |         self.accounts: Dict[str, Account] = accounts or {}
+   |                        ^^^^
+46 |         self._on_report = on_report
+47 |         self._on_execution = on_execution
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> execution\execution_handler.py:50:44
+   |
+48 |         self._lock = threading.RLock()
+49 |
+50 |     def apply_trade(self, trade: Trade) -> List[Execution]:
+   |                                            ^^^^
+51 |         """Convert a Trade into two Executions and update both accounts."""
+52 |         executions: List[Execution] = []
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> execution\execution_handler.py:52:21
+   |
+50 |     def apply_trade(self, trade: Trade) -> List[Execution]:
+51 |         """Convert a Trade into two Executions and update both accounts."""
+52 |         executions: List[Execution] = []
+   |                     ^^^^
+53 |         with self._lock:
+54 |             buy_acct = self.accounts.get(trade.buy_account_id)
+   |
+help: Replace with `list`
+
+F401 [*] `dataclasses.field` imported but unused
+  --> latency\latency_models.py:12:36
+   |
+11 | import random
+12 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+13 | from typing import Callable, Optional
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> latency\latency_models.py:13:1
+   |
+11 | import random
+12 | from dataclasses import dataclass, field
+13 | from typing import Callable, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: Import from `collections.abc`
+
+UP045 [*] Use `X | None` for type annotations
+  --> latency\latency_models.py:29:11
+   |
+27 |     min_latency_us: float = 1.0
+28 |     max_latency_us: float = 10_000.0
+29 |     seed: Optional[int] = None
+   |           ^^^^^^^^^^^^^
+   |
+help: Convert to `X | None`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> market_impact\market_impact.py:13:1
+   |
+11 | from dataclasses import dataclass
+12 | from decimal import Decimal
+13 | from typing import List, Tuple
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+UP035 `typing.Tuple` is deprecated, use `tuple` instead
+  --> market_impact\market_impact.py:13:1
+   |
+11 | from dataclasses import dataclass
+12 | from decimal import Decimal
+13 | from typing import List, Tuple
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> market_impact\market_impact.py:65:23
+   |
+63 |     @staticmethod
+64 |     def liquidity_consumption_curve(
+65 |         depth_levels: List[Tuple[Decimal, Decimal]],
+   |                       ^^^^
+66 |         order_quantity: Decimal,
+67 |     ) -> Decimal:
+   |
+help: Replace with `list`
+
+UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+  --> market_impact\market_impact.py:65:28
+   |
+63 |     @staticmethod
+64 |     def liquidity_consumption_curve(
+65 |         depth_levels: List[Tuple[Decimal, Decimal]],
+   |                            ^^^^^
+66 |         order_quantity: Decimal,
+67 |     ) -> Decimal:
+   |
+help: Replace with `tuple`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> market_impact\market_impact.py:105:10
+    |
+103 |     def optimal_schedule(
+104 |         self, quantity: Decimal, horizon: Decimal, n_steps: int = 10
+105 |     ) -> List[Decimal]:
+    |          ^^^^
+106 |         """Return schedule of remaining inventory at each step (descending).
+    |
+help: Replace with `list`
+
+F841 Local variable `eta` is assigned to but never used
+   --> market_impact\market_impact.py:112:9
+    |
+110 |         if horizon <= 0 or n_steps <= 0 or quantity <= 0:
+111 |             return [Decimal("0")]
+112 |         eta = self.params.permanent_impact
+    |         ^^^
+113 |         gamma = self.params.temporary_impact
+114 |         # Characteristic decay rate (simplified closed form)
+    |
+help: Remove assignment to unused variable `eta`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> market_impact\market_impact.py:118:19
+    |
+116 |         var = self.params.volatility ** 2
+117 |         kappa = (self.params.risk_aversion * var / gamma).sqrt()
+118 |         schedule: List[Decimal] = []
+    |                   ^^^^
+119 |         dt = horizon / Decimal(str(n_steps))
+120 |         for i in range(n_steps + 1):
+    |
+help: Replace with `list`
+
+F401 [*] `dataclasses.field` imported but unused
+  --> marketdata\market_data_generator.py:12:36
+   |
+10 | import threading
+11 | from collections import deque
+12 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+13 | from datetime import datetime, timedelta, timezone
+14 | from decimal import Decimal
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 `typing.Deque` is deprecated, use `collections.deque` instead
+  --> marketdata\market_data_generator.py:15:1
+   |
+13 | from datetime import datetime, timedelta, timezone
+14 | from decimal import Decimal
+15 | from typing import Deque, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.enums import OrderSide
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> marketdata\market_data_generator.py:15:1
+   |
+13 | from datetime import datetime, timedelta, timezone
+14 | from decimal import Decimal
+15 | from typing import Deque, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.enums import OrderSide
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> marketdata\market_data_generator.py:15:1
+   |
+13 | from datetime import datetime, timedelta, timezone
+14 | from decimal import Decimal
+15 | from typing import Deque, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.enums import OrderSide
+   |
+
+F401 [*] `exchange.domain.models.enums.OrderSide` imported but unused
+  --> marketdata\market_data_generator.py:17:42
+   |
+15 | from typing import Deque, Dict, List, Optional
+16 |
+17 | from exchange.domain.models.enums import OrderSide
+   |                                          ^^^^^^^^^
+18 | from exchange.domain.models.market_event import MarketEvent, MarketEventType
+19 | from exchange.domain.models.trade import Trade
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderSide`
+
+F401 [*] `exchange.domain.models.market_event.MarketEvent` imported but unused
+  --> marketdata\market_data_generator.py:18:49
+   |
+17 | from exchange.domain.models.enums import OrderSide
+18 | from exchange.domain.models.market_event import MarketEvent, MarketEventType
+   |                                                 ^^^^^^^^^^^
+19 | from exchange.domain.models.trade import Trade
+   |
+help: Remove unused import
+
+F401 [*] `exchange.domain.models.market_event.MarketEventType` imported but unused
+  --> marketdata\market_data_generator.py:18:62
+   |
+17 | from exchange.domain.models.enums import OrderSide
+18 | from exchange.domain.models.market_event import MarketEvent, MarketEventType
+   |                                                              ^^^^^^^^^^^^^^^
+19 | from exchange.domain.models.trade import Trade
+   |
+help: Remove unused import
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> marketdata\market_data_generator.py:48:11
+   |
+47 |     symbol: str
+48 |     bids: List[tuple]  # (price, size, count)
+   |           ^^^^
+49 |     asks: List[tuple]
+50 |     timestamp: datetime
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> marketdata\market_data_generator.py:49:11
+   |
+47 |     symbol: str
+48 |     bids: List[tuple]  # (price, size, count)
+49 |     asks: List[tuple]
+   |           ^^^^
+50 |     timestamp: datetime
+51 |     sequence: int = 0
+   |
+help: Replace with `list`
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> marketdata\market_data_generator.py:75:21
+   |
+73 |     def __init__(self, symbol: str, max_tape: int = 100_000) -> None:
+74 |         self.symbol = symbol
+75 |         self._tape: Deque[Trade] = deque(maxlen=max_tape)
+   |                     ^^^^^
+76 |         self._last_bid: Optional[Decimal] = None
+77 |         self._last_ask: Optional[Decimal] = None
+   |
+help: Replace with `collections.deque`
+
+UP045 [*] Use `X | None` for type annotations
+  --> marketdata\market_data_generator.py:76:25
+   |
+74 |         self.symbol = symbol
+75 |         self._tape: Deque[Trade] = deque(maxlen=max_tape)
+76 |         self._last_bid: Optional[Decimal] = None
+   |                         ^^^^^^^^^^^^^^^^^
+77 |         self._last_ask: Optional[Decimal] = None
+78 |         self._last_bid_size: Decimal = Decimal("0")
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> marketdata\market_data_generator.py:77:25
+   |
+75 |         self._tape: Deque[Trade] = deque(maxlen=max_tape)
+76 |         self._last_bid: Optional[Decimal] = None
+77 |         self._last_ask: Optional[Decimal] = None
+   |                         ^^^^^^^^^^^^^^^^^
+78 |         self._last_bid_size: Decimal = Decimal("0")
+79 |         self._last_ask_size: Decimal = Decimal("0")
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> marketdata\market_data_generator.py:83:28
+   |
+81 |         self._lock = threading.RLock()
+82 |         # Rolling window for VWAP/TWAP
+83 |         self._vwap_window: Deque[tuple] = deque()  # (price, qty, ts)
+   |                            ^^^^^
+84 |         self._bar_window: Deque[Trade] = deque()
+   |
+help: Replace with `collections.deque`
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> marketdata\market_data_generator.py:84:27
+   |
+82 |         # Rolling window for VWAP/TWAP
+83 |         self._vwap_window: Deque[tuple] = deque()  # (price, qty, ts)
+84 |         self._bar_window: Deque[Trade] = deque()
+   |                           ^^^^^
+85 |
+86 |     # ------------------------------------------------------------------ #
+   |
+help: Replace with `collections.deque`
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:107:25
+    |
+105 |     # Queries
+106 |     # ------------------------------------------------------------------ #
+107 |     def get_l1(self) -> Optional[QuoteL1]:
+    |                         ^^^^^^^^^^^^^^^^^
+108 |         """Return current L1 quote."""
+109 |         if self._last_bid is None or self._last_ask is None:
+    |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> marketdata\market_data_generator.py:117:36
+    |
+115 |             bid_size=self._last_bid_size,
+116 |             ask_size=self._last_ask_size,
+117 |             timestamp=datetime.now(timezone.utc),
+    |                                    ^^^^^^^^^^^^
+118 |             sequence=self._seq,
+119 |         )
+    |
+help: Convert to `datetime.UTC` alias
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:121:43
+    |
+119 |         )
+120 |
+121 |     def get_l2(self, levels: int = 10) -> Optional[QuoteL2]:
+    |                                           ^^^^^^^^^^^^^^^^^
+122 |         """Return L2 depth (requires book reference)."""
+123 |         # L2 depth is provided externally via set_book_snapshot
+    |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> marketdata\market_data_generator.py:130:36
+    |
+128 |             bids=self._l2_levels["bids"][:levels],
+129 |             asks=self._l2_levels["asks"][:levels],
+130 |             timestamp=datetime.now(timezone.utc),
+    |                                    ^^^^^^^^^^^^
+131 |             sequence=self._seq,
+132 |         )
+    |
+help: Convert to `datetime.UTC` alias
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> marketdata\market_data_generator.py:134:43
+    |
+132 |         )
+133 |
+134 |     def set_book_snapshot(self, snapshot: Dict) -> None:
+    |                                           ^^^^
+135 |         """Inject order book snapshot for L2 generation."""
+136 |         with self._lock:
+    |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:139:48
+    |
+137 |             self._l2_levels = snapshot
+138 |
+139 |     def vwap(self, window_minutes: int = 1) -> Optional[Decimal]:
+    |                                                ^^^^^^^^^^^^^^^^^
+140 |         """Volume-weighted average price over a rolling window."""
+141 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> marketdata\market_data_generator.py:142:32
+    |
+140 |         """Volume-weighted average price over a rolling window."""
+141 |         with self._lock:
+142 |             now = datetime.now(timezone.utc)
+    |                                ^^^^^^^^^^^^
+143 |             cutoff = now - timedelta(minutes=window_minutes)
+144 |             num = Decimal("0")
+    |
+help: Convert to `datetime.UTC` alias
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:155:48
+    |
+153 |             return num / den
+154 |
+155 |     def twap(self, window_minutes: int = 1) -> Optional[Decimal]:
+    |                                                ^^^^^^^^^^^^^^^^^
+156 |         """Time-weighted average price (simple mean of trade prices)."""
+157 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+   --> marketdata\market_data_generator.py:158:32
+    |
+156 |         """Time-weighted average price (simple mean of trade prices)."""
+157 |         with self._lock:
+158 |             now = datetime.now(timezone.utc)
+    |                                ^^^^^^^^^^^^
+159 |             cutoff = now - timedelta(minutes=window_minutes)
+160 |             prices: List[Decimal] = []
+    |
+help: Convert to `datetime.UTC` alias
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> marketdata\market_data_generator.py:160:21
+    |
+158 |             now = datetime.now(timezone.utc)
+159 |             cutoff = now - timedelta(minutes=window_minutes)
+160 |             prices: List[Decimal] = []
+    |                     ^^^^
+161 |             while self._vwap_window and self._vwap_window[0][2] < cutoff:
+162 |                 self._vwap_window.popleft()
+    |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:169:33
+    |
+167 |             return sum(prices, Decimal("0")) / Decimal(str(len(prices)))
+168 |
+169 |     def trade_tape(self, limit: Optional[int] = None) -> List[Trade]:
+    |                                 ^^^^^^^^^^^^^
+170 |         """Return recent trades (most recent last)."""
+171 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> marketdata\market_data_generator.py:169:58
+    |
+167 |             return sum(prices, Decimal("0")) / Decimal(str(len(prices)))
+168 |
+169 |     def trade_tape(self, limit: Optional[int] = None) -> List[Trade]:
+    |                                                          ^^^^
+170 |         """Return recent trades (most recent last)."""
+171 |         with self._lock:
+    |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> marketdata\market_data_generator.py:175:70
+    |
+173 |         return tape[-limit:] if limit else tape
+174 |
+175 |     def build_ohlcv(self, bar_start: datetime, bar_end: datetime) -> Optional[OHLCVBar]:
+    |                                                                      ^^^^^^^^^^^^^^^^^^
+176 |         """Aggregate trades within a time window into an OHLCV bar."""
+177 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> marketdata\market_data_generator.py:198:27
+    |
+196 |         )
+197 |
+198 |     def snapshot(self) -> Dict:
+    |                           ^^^^
+199 |         """Serialize current market data state."""
+200 |         l1 = self.get_l1()
+    |
+help: Replace with `dict`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> matching\matching_engine.py:12:1
+   |
+10 | import threading
+11 | from decimal import Decimal
+12 | from typing import Callable, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from exchange.domain.models.enums import (
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> matching\matching_engine.py:12:1
+   |
+10 | import threading
+11 | from decimal import Decimal
+12 | from typing import Callable, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from exchange.domain.models.enums import (
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> matching\matching_engine.py:38:19
+   |
+36 |         self,
+37 |         symbol: str,
+38 |         on_trade: Optional[Callable[[Trade], None]] = None,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |         on_execution: Optional[Callable[[Execution], None]] = None,
+40 |         fee_rate: Decimal = Decimal("0.0005"),
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> matching\matching_engine.py:39:23
+   |
+37 |         symbol: str,
+38 |         on_trade: Optional[Callable[[Trade], None]] = None,
+39 |         on_execution: Optional[Callable[[Execution], None]] = None,
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+40 |         fee_rate: Decimal = Decimal("0.0005"),
+41 |     ) -> None:
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> matching\matching_engine.py:53:39
+   |
+51 |     # Order submission
+52 |     # ------------------------------------------------------------------ #
+53 |     def submit(self, order: Order) -> List[Trade]:
+   |                                       ^^^^
+54 |         """Submit an order and perform matching.
+   |
+help: Replace with `list`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> matching\matching_engine.py:64:13
+   |
+62 |               trades, effective = self._match_aggressive(effective)
+63 |               # Only genuine passive limit orders may rest in the book.
+64 | /             if effective.order_type in (OrderType.LIMIT, OrderType.STOP_LIMIT):
+65 | |                 if effective.status in (OrderStatus.NEW, OrderStatus.PARTIALLY_FILLED):
+   | |_______________________________________________________________________________________^
+66 |                       self.book.add_order(effective)
+67 |               return trades
+   |
+help: Combine `if` statements using `and`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> matching\matching_engine.py:86:17
+   |
+84 |         the updated fill quantity and status.
+85 |         """
+86 |         trades: List[Trade] = []
+   |                 ^^^^
+87 |         incoming_side = order.side
+88 |         opp_book = self.book._asks if incoming_side == OrderSide.BUY else self.book._bids
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> matching\matching_engine.py:151:10
+    |
+149 |         incoming_side: OrderSide,
+150 |         incoming_remaining: Decimal,
+151 |     ) -> Optional[Trade]:
+    |          ^^^^^^^^^^^^^^^
+152 |         """Fill one resting order at the front of ``level``.
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> matching\matching_engine.py:216:85
+    |
+214 |         self._on_execution(exec_rec)
+215 |
+216 |     def _available_liquidity(self, opp_book, incoming_side: OrderSide, limit_price: Optional[Decimal], is_market: bool) -> Decimal:
+    |                                                                                     ^^^^^^^^^^^^^^^^^
+217 |         """Sum available quantity on opposite side within price bounds."""
+218 |         total = Decimal("0")
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> matching\matching_engine.py:229:40
+    |
+227 |         return total
+228 |
+229 |     def cancel(self, order_id: str) -> Optional[Order]:
+    |                                        ^^^^^^^^^^^^^^^
+230 |         """Cancel a resting order."""
+231 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> orderbook\models\order_book.py:11:1
+   |
+10 | from decimal import Decimal
+11 | from typing import Dict, List, Optional, Tuple
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from sortedcontainers import SortedDict
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> orderbook\models\order_book.py:11:1
+   |
+10 | from decimal import Decimal
+11 | from typing import Dict, List, Optional, Tuple
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from sortedcontainers import SortedDict
+   |
+
+UP035 `typing.Tuple` is deprecated, use `tuple` instead
+  --> orderbook\models\order_book.py:11:1
+   |
+10 | from decimal import Decimal
+11 | from typing import Dict, List, Optional, Tuple
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from sortedcontainers import SortedDict
+   |
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> orderbook\models\order_book.py:37:28
+   |
+35 |         # Asks: lowest price first
+36 |         self._asks: SortedDict[Decimal, PriceLevel] = SortedDict()
+37 |         self._order_index: Dict[str, Tuple[OrderSide, Decimal]] = {}
+   |                            ^^^^
+38 |
+39 |     # ------------------------------------------------------------------ #
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+  --> orderbook\models\order_book.py:37:38
+   |
+35 |         # Asks: lowest price first
+36 |         self._asks: SortedDict[Decimal, PriceLevel] = SortedDict()
+37 |         self._order_index: Dict[str, Tuple[OrderSide, Decimal]] = {}
+   |                                      ^^^^^
+38 |
+39 |     # ------------------------------------------------------------------ #
+   |
+help: Replace with `tuple`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:43:27
+   |
+41 |     # ------------------------------------------------------------------ #
+42 |     @property
+43 |     def best_bid(self) -> Optional[PriceLevel]:
+   |                           ^^^^^^^^^^^^^^^^^^^^
+44 |         """Highest bid price level, or None if empty."""
+45 |         if not self._bids:
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:50:27
+   |
+49 |     @property
+50 |     def best_ask(self) -> Optional[PriceLevel]:
+   |                           ^^^^^^^^^^^^^^^^^^^^
+51 |         """Lowest ask price level, or None if empty."""
+52 |         if not self._asks:
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:57:33
+   |
+56 |     @property
+57 |     def best_bid_price(self) -> Optional[Decimal]:
+   |                                 ^^^^^^^^^^^^^^^^^
+58 |         """Highest bid price."""
+59 |         lvl = self.best_bid
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:63:33
+   |
+62 |     @property
+63 |     def best_ask_price(self) -> Optional[Decimal]:
+   |                                 ^^^^^^^^^^^^^^^^^
+64 |         """Lowest ask price."""
+65 |         lvl = self.best_ask
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:69:25
+   |
+68 |     @property
+69 |     def spread(self) -> Optional[Decimal]:
+   |                         ^^^^^^^^^^^^^^^^^
+70 |         """Difference between best ask and best bid."""
+71 |         bb, ba = self.best_bid_price, self.best_ask_price
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\order_book.py:77:28
+   |
+76 |     @property
+77 |     def mid_price(self) -> Optional[Decimal]:
+   |                            ^^^^^^^^^^^^^^^^^
+78 |         """Midpoint of best bid and best ask."""
+79 |         bb, ba = self.best_bid_price, self.best_ask_price
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> orderbook\models\order_book.py:104:46
+    |
+102 |         self._order_index[order.order_id] = (order.side, price)
+103 |
+104 |     def cancel_order(self, order_id: str) -> Optional[Order]:
+    |                                              ^^^^^^^^^^^^^^^
+105 |         """Remove an order from the book by ID."""
+106 |         ref = self._order_index.pop(order_id, None)
+    |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> orderbook\models\order_book.py:127:42
+    |
+125 |     # Aggregate queries
+126 |     # ------------------------------------------------------------------ #
+127 |     def depth(self, levels: int = 10) -> Dict[str, List[Tuple[Decimal, Decimal, int]]]:
+    |                                          ^^^^
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+    |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> orderbook\models\order_book.py:127:52
+    |
+125 |     # Aggregate queries
+126 |     # ------------------------------------------------------------------ #
+127 |     def depth(self, levels: int = 10) -> Dict[str, List[Tuple[Decimal, Decimal, int]]]:
+    |                                                    ^^^^
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+    |
+help: Replace with `list`
+
+UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+   --> orderbook\models\order_book.py:127:57
+    |
+125 |     # Aggregate queries
+126 |     # ------------------------------------------------------------------ #
+127 |     def depth(self, levels: int = 10) -> Dict[str, List[Tuple[Decimal, Decimal, int]]]:
+    |                                                         ^^^^^
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+    |
+help: Replace with `tuple`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> orderbook\models\order_book.py:129:15
+    |
+127 |     def depth(self, levels: int = 10) -> Dict[str, List[Tuple[Decimal, Decimal, int]]]:
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+    |               ^^^^
+130 |         asks: List[Tuple[Decimal, Decimal, int]] = []
+131 |         for i, (_, lvl) in enumerate(self._bids.items()):
+    |
+help: Replace with `list`
+
+UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+   --> orderbook\models\order_book.py:129:20
+    |
+127 |     def depth(self, levels: int = 10) -> Dict[str, List[Tuple[Decimal, Decimal, int]]]:
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+    |                    ^^^^^
+130 |         asks: List[Tuple[Decimal, Decimal, int]] = []
+131 |         for i, (_, lvl) in enumerate(self._bids.items()):
+    |
+help: Replace with `tuple`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> orderbook\models\order_book.py:130:15
+    |
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+130 |         asks: List[Tuple[Decimal, Decimal, int]] = []
+    |               ^^^^
+131 |         for i, (_, lvl) in enumerate(self._bids.items()):
+132 |             if i >= levels:
+    |
+help: Replace with `list`
+
+UP006 [*] Use `tuple` instead of `Tuple` for type annotation
+   --> orderbook\models\order_book.py:130:20
+    |
+128 |         """Return top-N bid and ask levels as (price, volume, count)."""
+129 |         bids: List[Tuple[Decimal, Decimal, int]] = []
+130 |         asks: List[Tuple[Decimal, Decimal, int]] = []
+    |                    ^^^^^
+131 |         for i, (_, lvl) in enumerate(self._bids.items()):
+132 |             if i >= levels:
+    |
+help: Replace with `tuple`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> orderbook\models\order_book.py:146:27
+    |
+144 |         return sum((lvl.volume for lvl in book.values()), Decimal("0"))
+145 |
+146 |     def snapshot(self) -> Dict[str, object]:
+    |                           ^^^^
+147 |         """Full book snapshot for market data."""
+148 |         return {
+    |
+help: Replace with `dict`
+
+UP035 `typing.Deque` is deprecated, use `collections.deque` instead
+  --> orderbook\models\price_level.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, Dict, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.enums import OrderSide
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> orderbook\models\price_level.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, Dict, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.enums import OrderSide
+   |
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> orderbook\models\price_level.py:29:23
+   |
+27 |         self.price: Decimal = price
+28 |         self.side: OrderSide = side
+29 |         self._orders: Deque[Order] = deque()
+   |                       ^^^^^
+30 |         self._volume: Decimal = Decimal("0")
+31 |         self._order_map: Dict[str, Order] = {}
+   |
+help: Replace with `collections.deque`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> orderbook\models\price_level.py:31:26
+   |
+29 |         self._orders: Deque[Order] = deque()
+30 |         self._volume: Decimal = Decimal("0")
+31 |         self._order_map: Dict[str, Order] = {}
+   |                          ^^^^
+32 |
+33 |     @property
+   |
+help: Replace with `dict`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\price_level.py:49:30
+   |
+48 |     @property
+49 |     def front_order(self) -> Optional[Order]:
+   |                              ^^^^^^^^^^^^^^^
+50 |         """Order at the front of the queue (oldest)."""
+51 |         return self._orders[0] if self._orders else None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\price_level.py:61:46
+   |
+59 |         self._volume += order.remaining_quantity
+60 |
+61 |     def remove_order(self, order_id: str) -> Optional[Order]:
+   |                                              ^^^^^^^^^^^^^^^
+62 |         """Remove an order by ID. O(n) in worst case but rare."""
+63 |         order = self._order_map.pop(order_id, None)
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> orderbook\models\price_level.py:85:28
+   |
+83 |         self._volume -= fill_qty
+84 |
+85 |     def pop_front(self) -> Optional[Order]:
+   |                            ^^^^^^^^^^^^^^^
+86 |         """Remove and return the oldest order."""
+87 |         if not self._orders:
+   |
+help: Convert to `X | None`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`, `Iterator`
+  --> replay\replay_engine.py:17:1
+   |
+15 | from decimal import Decimal
+16 | from enum import Enum
+17 | from typing import Callable, Iterator, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |
+19 | from exchange.domain.models.enums import OrderSide, TradeSide
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> replay\replay_engine.py:17:1
+   |
+15 | from decimal import Decimal
+16 | from enum import Enum
+17 | from typing import Callable, Iterator, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |
+19 | from exchange.domain.models.enums import OrderSide, TradeSide
+   |
+
+F401 [*] `typing.List` imported but unused
+  --> replay\replay_engine.py:17:40
+   |
+15 | from decimal import Decimal
+16 | from enum import Enum
+17 | from typing import Callable, Iterator, List, Optional
+   |                                        ^^^^
+18 |
+19 | from exchange.domain.models.enums import OrderSide, TradeSide
+   |
+help: Remove unused import: `typing.List`
+
+F401 [*] `exchange.domain.models.enums.TradeSide` imported but unused
+  --> replay\replay_engine.py:19:53
+   |
+17 | from typing import Callable, Iterator, List, Optional
+18 |
+19 | from exchange.domain.models.enums import OrderSide, TradeSide
+   |                                                     ^^^^^^^^^
+20 | from exchange.domain.models.market_event import MarketEvent, MarketEventType
+   |
+help: Remove unused import: `exchange.domain.models.enums.TradeSide`
+
+UP042 Class ReplaySource inherits from both `str` and `enum.Enum`
+  --> replay\replay_engine.py:23:7
+   |
+23 | class ReplaySource(str, Enum):
+   |       ^^^^^^^^^^^^
+24 |     """Supported historical data sources."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP045 [*] Use `X | None` for type annotations
+  --> replay\replay_engine.py:39:11
+   |
+37 |     event_type: MarketEventType
+38 |     symbol: str
+39 |     side: Optional[OrderSide] = None
+   |           ^^^^^^^^^^^^^^^^^^^
+40 |     price: Optional[Decimal] = None
+41 |     quantity: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> replay\replay_engine.py:40:12
+   |
+38 |     symbol: str
+39 |     side: Optional[OrderSide] = None
+40 |     price: Optional[Decimal] = None
+   |            ^^^^^^^^^^^^^^^^^
+41 |     quantity: Optional[Decimal] = None
+42 |     order_id: Optional[str] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> replay\replay_engine.py:41:15
+   |
+39 |     side: Optional[OrderSide] = None
+40 |     price: Optional[Decimal] = None
+41 |     quantity: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+42 |     order_id: Optional[str] = None
+43 |     trade_id: Optional[str] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> replay\replay_engine.py:42:15
+   |
+40 |     price: Optional[Decimal] = None
+41 |     quantity: Optional[Decimal] = None
+42 |     order_id: Optional[str] = None
+   |               ^^^^^^^^^^^^^
+43 |     trade_id: Optional[str] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> replay\replay_engine.py:43:15
+   |
+41 |     quantity: Optional[Decimal] = None
+42 |     order_id: Optional[str] = None
+43 |     trade_id: Optional[str] = None
+   |               ^^^^^^^^^^^^^
+   |
+help: Convert to `X | None`
+
+UP015 [*] Unnecessary mode argument
+  --> replay\replay_engine.py:66:25
+   |
+65 |     def parse(self, path: str) -> Iterator[ReplayEvent]:
+66 |         with open(path, "r") as fh:
+   |                         ^^^
+67 |             reader = csv.reader(fh, delimiter=" ")
+68 |             for row in reader:
+   |
+help: Remove mode argument
+
+UP015 [*] Unnecessary mode argument
+   --> replay\replay_engine.py:108:25
+    |
+107 |     def parse(self, path: str) -> Iterator[ReplayEvent]:
+108 |         with open(path, "r") as fh:
+    |                         ^^^
+109 |             for line in fh:
+110 |                 line = line.strip()
+    |
+help: Remove mode argument
+
+UP015 [*] Unnecessary mode argument
+   --> replay\replay_engine.py:137:25
+    |
+136 |     def parse(self, path: str) -> Iterator[ReplayEvent]:
+137 |         with open(path, "r") as fh:
+    |                         ^^^
+138 |             for line in fh:
+139 |                 line = line.strip()
+    |
+help: Remove mode argument
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> risk\risk_engine.py:15:1
+   |
+13 | from decimal import Decimal
+14 | from enum import Enum
+15 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.execution import Execution
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> risk\risk_engine.py:15:1
+   |
+13 | from decimal import Decimal
+14 | from enum import Enum
+15 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.execution import Execution
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> risk\risk_engine.py:15:1
+   |
+13 | from decimal import Decimal
+14 | from enum import Enum
+15 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from exchange.domain.models.execution import Execution
+   |
+
+UP042 Class RiskAlertSeverity inherits from both `str` and `enum.Enum`
+  --> risk\risk_engine.py:22:7
+   |
+22 | class RiskAlertSeverity(str, Enum):
+   |       ^^^^^^^^^^^^^^^^^
+23 |     """Severity levels for risk alerts."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP045 [*] Use `X | None` for type annotations
+  --> risk\risk_engine.py:36:13
+   |
+35 |     account_id: str
+36 |     symbol: Optional[str]
+   |             ^^^^^^^^^^^^^
+37 |     severity: RiskAlertSeverity
+38 |     message: str
+   |
+help: Convert to `X | None`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> risk\risk_engine.py:39:70
+   |
+37 |     severity: RiskAlertSeverity
+38 |     message: str
+39 |     timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+   |                                                                      ^^^^^^^^^^^^
+40 |     metadata: dict = field(default_factory=dict)
+   |
+help: Convert to `datetime.UTC` alias
+
+UP045 [*] Use `X | None` for type annotations
+  --> risk\risk_engine.py:61:19
+   |
+59 |     def __init__(
+60 |         self,
+61 |         on_alert: Optional[Callable[[RiskAlert], None]] = None,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+62 |     ) -> None:
+63 |         self._limits: Dict[str, RiskLimits] = {}
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:63:23
+   |
+61 |         on_alert: Optional[Callable[[RiskAlert], None]] = None,
+62 |     ) -> None:
+63 |         self._limits: Dict[str, RiskLimits] = {}
+   |                       ^^^^
+64 |         self._positions: Dict[str, Dict[str, Position]] = {}
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:64:26
+   |
+62 |     ) -> None:
+63 |         self._limits: Dict[str, RiskLimits] = {}
+64 |         self._positions: Dict[str, Dict[str, Position]] = {}
+   |                          ^^^^
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+66 |         self._daily_pnl: Dict[str, Decimal] = {}
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:64:36
+   |
+62 |     ) -> None:
+63 |         self._limits: Dict[str, RiskLimits] = {}
+64 |         self._positions: Dict[str, Dict[str, Position]] = {}
+   |                                    ^^^^
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+66 |         self._daily_pnl: Dict[str, Decimal] = {}
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:65:29
+   |
+63 |         self._limits: Dict[str, RiskLimits] = {}
+64 |         self._positions: Dict[str, Dict[str, Position]] = {}
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+   |                             ^^^^
+66 |         self._daily_pnl: Dict[str, Decimal] = {}
+67 |         self._initial_margin: Dict[str, Decimal] = {}
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:66:26
+   |
+64 |         self._positions: Dict[str, Dict[str, Position]] = {}
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+66 |         self._daily_pnl: Dict[str, Decimal] = {}
+   |                          ^^^^
+67 |         self._initial_margin: Dict[str, Decimal] = {}
+68 |         self._on_alert = on_alert
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> risk\risk_engine.py:67:31
+   |
+65 |         self._realized_pnl: Dict[str, Decimal] = {}
+66 |         self._daily_pnl: Dict[str, Decimal] = {}
+67 |         self._initial_margin: Dict[str, Decimal] = {}
+   |                               ^^^^
+68 |         self._on_alert = on_alert
+69 |         self._lock = threading.RLock()
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> risk\risk_engine.py:93:44
+   |
+91 |     # Pre-trade checks
+92 |     # ------------------------------------------------------------------ #
+93 |     def check_order(self, order: Order) -> List[str]:
+   |                                            ^^^^
+94 |         """Validate an order against risk limits. Returns error list."""
+95 |         errors: List[str] = []
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> risk\risk_engine.py:95:17
+   |
+93 |     def check_order(self, order: Order) -> List[str]:
+94 |         """Validate an order against risk limits. Returns error list."""
+95 |         errors: List[str] = []
+   |                 ^^^^
+96 |         limits = self._limits.get(order.account_id)
+97 |         if limits is None:
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> risk\risk_engine.py:142:50
+    |
+140 |     # Metrics
+141 |     # ------------------------------------------------------------------ #
+142 |     def inventory(self, account_id: str, symbol: Optional[str] = None) -> Decimal:
+    |                                                  ^^^^^^^^^^^^^
+143 |         """Net inventory for an account (optionally per symbol)."""
+144 |         with self._lock:
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> risk\risk_engine.py:180:54
+    |
+178 |     # Limit enforcement
+179 |     # ------------------------------------------------------------------ #
+180 |     def _check_limits(self, account_id: str, symbol: Optional[str]) -> None:
+    |                                                      ^^^^^^^^^^^^^
+181 |         limits = self._limits.get(account_id)
+182 |         if limits is None:
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> risk\risk_engine.py:220:17
+    |
+218 |         self,
+219 |         account_id: str,
+220 |         symbol: Optional[str],
+    |                 ^^^^^^^^^^^^^
+221 |         severity: RiskAlertSeverity,
+222 |         message: str,
+    |
+help: Convert to `X | None`
+
+F401 [*] `decimal.Decimal` imported but unused
+  --> scripts\generate_sample_data.py:11:21
+   |
+ 9 | import argparse
+10 | import random
+11 | from decimal import Decimal
+   |                     ^^^^^^^
+   |
+help: Remove unused import: `decimal.Decimal`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> simulation\simulation_engine.py:14:1
+   |
+12 | from dataclasses import dataclass, field
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from analytics.analytics_engine import AnalyticsEngine, PerformanceReport
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> simulation\simulation_engine.py:14:1
+   |
+12 | from dataclasses import dataclass, field
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from analytics.analytics_engine import AnalyticsEngine, PerformanceReport
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> simulation\simulation_engine.py:14:1
+   |
+12 | from dataclasses import dataclass, field
+13 | from decimal import Decimal
+14 | from typing import Callable, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 |
+16 | from analytics.analytics_engine import AnalyticsEngine, PerformanceReport
+   |
+
+F401 [*] `exchange.domain.models.enums.TradeSide` imported but unused
+  --> simulation\simulation_engine.py:20:53
+   |
+18 | from exchange.core.exchange import Exchange, SymbolConfig
+19 | from exchange.domain.models.account import Account
+20 | from exchange.domain.models.enums import OrderSide, TradeSide
+   |                                                     ^^^^^^^^^
+21 | from exchange.domain.models.order import Order
+22 | from execution.execution_handler import ExecutionHandler
+   |
+help: Remove unused import: `exchange.domain.models.enums.TradeSide`
+
+UP045 [*] Use `X | None` for type annotations
+  --> simulation\simulation_engine.py:63:13
+   |
+61 |     trades: int = 0
+62 |     orders_submitted: int = 0
+63 |     report: Optional[PerformanceReport] = None
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+64 |     errors: List[str] = field(default_factory=list)
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> simulation\simulation_engine.py:64:13
+   |
+62 |     orders_submitted: int = 0
+63 |     report: Optional[PerformanceReport] = None
+64 |     errors: List[str] = field(default_factory=list)
+   |             ^^^^
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+  --> simulation\simulation_engine.py:70:32
+   |
+68 |     """End-to-end discrete-event simulation driver."""
+69 |
+70 |     def __init__(self, config: Optional[SimulationConfig] = None) -> None:
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+71 |         self.config = config or SimulationConfig()
+72 |         self.exchange = Exchange()
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> simulation\simulation_engine.py:74:24
+   |
+72 |         self.exchange = Exchange()
+73 |         self.risk = RiskEngine()
+74 |         self.accounts: Dict[str, Account] = {}
+   |                        ^^^^
+75 |         self.market_data: Dict[str, MarketDataGenerator] = {}
+76 |         self.strategies: List[BaseStrategy] = []
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> simulation\simulation_engine.py:75:27
+   |
+73 |         self.risk = RiskEngine()
+74 |         self.accounts: Dict[str, Account] = {}
+75 |         self.market_data: Dict[str, MarketDataGenerator] = {}
+   |                           ^^^^
+76 |         self.strategies: List[BaseStrategy] = []
+77 |         self.execution = ExecutionHandler(self.accounts)
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> simulation\simulation_engine.py:76:26
+   |
+74 |         self.accounts: Dict[str, Account] = {}
+75 |         self.market_data: Dict[str, MarketDataGenerator] = {}
+76 |         self.strategies: List[BaseStrategy] = []
+   |                          ^^^^
+77 |         self.execution = ExecutionHandler(self.accounts)
+78 |         self.analytics = AnalyticsEngine()
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> simulation\simulation_engine.py:160:47
+    |
+158 |         )
+159 |
+160 |     def run(self, ticks: int = 1000, on_tick: Optional[Callable[[int], None]] = None) -> SimulationResult:
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+161 |         """Run the simulation for a fixed number of ticks."""
+162 |         result = SimulationResult()
+    |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+   --> simulation\simulation_engine.py:181:25
+    |
+180 |         # Build report
+181 |         pnl_by_account: Dict[str, Decimal] = {}
+    |                         ^^^^
+182 |         for acc_id, acct in self.accounts.items():
+183 |             pnl_by_account[acc_id] = acct.unrealized_pnl + acct.realized_pnl
+    |
+help: Replace with `dict`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\arbitrage.py:12:1
+   |
+11 | from decimal import Decimal
+12 | from typing import List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from exchange.domain.models.order import Order
+   |
+
+F401 [*] `typing.Optional` imported but unused
+  --> strategies\arbitrage.py:12:26
+   |
+11 | from decimal import Decimal
+12 | from typing import List, Optional
+   |                          ^^^^^^^^
+13 |
+14 | from exchange.domain.models.order import Order
+   |
+help: Remove unused import: `typing.Optional`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\arbitrage.py:35:48
+   |
+33 |         self.max_inventory = max_inventory
+34 |
+35 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+36 |         if ctx.last_price is None or ctx.mid_price is None:
+37 |             return []
+   |
+help: Replace with `list`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> strategies\arbitrage.py:40:9
+   |
+38 |           # Buy when last trade printed well below mid; sell when above
+39 |           dislocation = ctx.last_price - ctx.mid_price
+40 | /         if dislocation < -self.edge and ctx.inventory < self.max_inventory:
+41 | |             if ctx.best_ask is not None:
+   | |________________________________________^
+42 |                   return [self._buy_limit(ctx.best_ask, self.order_size)]
+43 |           if dislocation > self.edge and ctx.inventory > -self.max_inventory:
+   |
+help: Combine `if` statements using `and`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> strategies\arbitrage.py:43:9
+   |
+41 |               if ctx.best_ask is not None:
+42 |                   return [self._buy_limit(ctx.best_ask, self.order_size)]
+43 | /         if dislocation > self.edge and ctx.inventory > -self.max_inventory:
+44 | |             if ctx.best_bid is not None:
+   | |________________________________________^
+45 |                   return [self._sell_limit(ctx.best_bid, self.order_size)]
+46 |           return []
+   |
+help: Combine `if` statements using `and`
+
+F401 [*] `dataclasses.field` imported but unused
+  --> strategies\base_strategy.py:11:36
+   |
+10 | from abc import ABC, abstractmethod
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from decimal import Decimal
+13 | from typing import Any, Dict, List, Optional
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> strategies\base_strategy.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\base_strategy.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from decimal import Decimal
+13 | from typing import Any, Dict, List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType
+   |
+
+F401 [*] `exchange.domain.models.enums.OrderType` imported but unused
+  --> strategies\base_strategy.py:15:53
+   |
+13 | from typing import Any, Dict, List, Optional
+14 |
+15 | from exchange.domain.models.enums import OrderSide, OrderType
+   |                                                     ^^^^^^^^^
+16 | from exchange.domain.models.order import Order
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderType`
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\base_strategy.py:38:15
+   |
+37 |     symbol: str
+38 |     best_bid: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+39 |     best_ask: Optional[Decimal] = None
+40 |     mid_price: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\base_strategy.py:39:15
+   |
+37 |     symbol: str
+38 |     best_bid: Optional[Decimal] = None
+39 |     best_ask: Optional[Decimal] = None
+   |               ^^^^^^^^^^^^^^^^^
+40 |     mid_price: Optional[Decimal] = None
+41 |     spread: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\base_strategy.py:40:16
+   |
+38 |     best_bid: Optional[Decimal] = None
+39 |     best_ask: Optional[Decimal] = None
+40 |     mid_price: Optional[Decimal] = None
+   |                ^^^^^^^^^^^^^^^^^
+41 |     spread: Optional[Decimal] = None
+42 |     last_price: Optional[Decimal] = None
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\base_strategy.py:41:13
+   |
+39 |     best_ask: Optional[Decimal] = None
+40 |     mid_price: Optional[Decimal] = None
+41 |     spread: Optional[Decimal] = None
+   |             ^^^^^^^^^^^^^^^^^
+42 |     last_price: Optional[Decimal] = None
+43 |     inventory: Decimal = Decimal("0")
+   |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\base_strategy.py:42:17
+   |
+40 |     mid_price: Optional[Decimal] = None
+41 |     spread: Optional[Decimal] = None
+42 |     last_price: Optional[Decimal] = None
+   |                 ^^^^^^^^^^^^^^^^^
+43 |     inventory: Decimal = Decimal("0")
+44 |     cash: Decimal = Decimal("0")
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> strategies\base_strategy.py:56:22
+   |
+54 |         self.symbol = symbol
+55 |         self.account_id = account_id
+56 |         self.params: Dict[str, Any] = params
+   |                      ^^^^
+57 |         self._order_seq = 0
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\base_strategy.py:60:48
+   |
+59 |     @abstractmethod
+60 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+61 |         """Generate orders for the current tick.
+   |
+help: Replace with `list`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\market_maker.py:12:1
+   |
+11 | from decimal import Decimal
+12 | from typing import List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | from exchange.domain.models.order import Order
+   |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\market_maker.py:35:48
+   |
+33 |         self.levels = levels
+34 |
+35 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+36 |         if ctx.mid_price is None:
+37 |             return []
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\market_maker.py:39:17
+   |
+37 |             return []
+38 |         half = self.spread / 2
+39 |         orders: List[Order] = []
+   |                 ^^^^
+40 |         for i in range(self.levels):
+41 |             offset = half + Decimal(str(i)) * self.spread
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\market_maker.py:66:48
+   |
+64 |         self.skew_factor = skew_factor
+65 |
+66 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+67 |         if ctx.mid_price is None:
+68 |             return []
+   |
+help: Replace with `list`
+
+UP045 [*] Use `X | None` for type annotations
+   --> strategies\market_maker.py:98:21
+    |
+ 96 |         self.vol_multiplier = vol_multiplier
+ 97 |         self._prices: list = []
+ 98 |         self._last: Optional[Decimal] = None
+    |                     ^^^^^^^^^^^^^^^^^
+ 99 |
+100 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+    |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+   --> strategies\market_maker.py:100:48
+    |
+ 98 |         self._last: Optional[Decimal] = None
+ 99 |
+100 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+    |                                                ^^^^
+101 |         if ctx.last_price is None or ctx.mid_price is None:
+102 |             return []
+    |
+help: Replace with `list`
+
+UP035 `typing.Deque` is deprecated, use `collections.deque` instead
+  --> strategies\mean_reversion.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, List
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.order import Order
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\mean_reversion.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, List
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.order import Order
+   |
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> strategies\mean_reversion.py:35:23
+   |
+33 |         self.exit_z = exit_z
+34 |         self.order_size = order_size
+35 |         self._prices: Deque[Decimal] = deque(maxlen=window)
+   |                       ^^^^^
+36 |
+37 |     def _stats(self) -> tuple:
+   |
+help: Replace with `collections.deque`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\mean_reversion.py:46:48
+   |
+44 |         return mean, std
+45 |
+46 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+47 |         if ctx.last_price is None:
+48 |             return []
+   |
+help: Replace with `list`
+
+UP035 `typing.Deque` is deprecated, use `collections.deque` instead
+  --> strategies\momentum.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, List
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.order import Order
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\momentum.py:11:1
+   |
+ 9 | from collections import deque
+10 | from decimal import Decimal
+11 | from typing import Deque, List
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.order import Order
+   |
+
+UP006 [*] Use `collections.deque` instead of `Deque` for type annotation
+  --> strategies\momentum.py:33:23
+   |
+31 |         self.threshold = threshold
+32 |         self.order_size = order_size
+33 |         self._prices: Deque[Decimal] = deque(maxlen=window)
+   |                       ^^^^^
+34 |
+35 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |
+help: Replace with `collections.deque`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\momentum.py:35:48
+   |
+33 |         self._prices: Deque[Decimal] = deque(maxlen=window)
+34 |
+35 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+36 |         if ctx.last_price is None:
+37 |             return []
+   |
+help: Replace with `list`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\random_trader.py:11:1
+   |
+ 9 | import random
+10 | from decimal import Decimal
+11 | from typing import List, Optional
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.enums import OrderSide
+   |
+
+UP045 [*] Use `X | None` for type annotations
+  --> strategies\random_trader.py:28:15
+   |
+26 |         tick_offset: int = 2,
+27 |         market_prob: float = 0.3,
+28 |         seed: Optional[int] = 42,
+   |               ^^^^^^^^^^^^^
+29 |         **params: object,
+30 |     ) -> None:
+   |
+help: Convert to `X | None`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\random_trader.py:38:48
+   |
+36 |         self._rng = random.Random(seed)
+37 |
+38 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+39 |         if ctx.mid_price is None:
+40 |             return []
+   |
+help: Replace with `list`
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> strategies\vwap_twap.py:11:1
+   |
+10 | from decimal import Decimal
+11 | from typing import List
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+12 |
+13 | from exchange.domain.models.order import Order
+   |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\vwap_twap.py:41:48
+   |
+39 |         self._tick = 0
+40 |
+41 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+42 |         self._tick += 1
+43 |         if self._tick > self.duration_ticks:
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> strategies\vwap_twap.py:86:48
+   |
+84 |         self._tick = 0
+85 |
+86 |     def on_tick(self, ctx: StrategyContext) -> List[Order]:
+   |                                                ^^^^
+87 |         self._tick += 1
+88 |         if self._tick > self.duration_ticks:
+   |
+help: Replace with `list`
+
+F401 [*] `exchange.domain.models.enums.OrderType` imported but unused
+  --> tests\conftest.py:10:53
+   |
+ 9 | from exchange.core.exchange import Exchange, SymbolConfig
+10 | from exchange.domain.models.enums import OrderSide, OrderType
+   |                                                     ^^^^^^^^^
+11 | from exchange.domain.models.order import Order
+12 | from orderbook.models.order_book import LimitOrderBook
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderType`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_analytics_impact.py:3:1
+   |
+ 1 |   """Tests for analytics and market impact models."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from decimal import Decimal
+ 6 | |
+ 7 | | import pytest
+ 8 | |
+ 9 | | from analytics.analytics_engine import AnalyticsEngine
+10 | | from exchange.domain.models.trade import Trade
+11 | | from market_impact.market_impact import AlmgrenChriss, ImpactParams, MarketImpact
+   | |_________________________________________________________________________________^
+   |
+help: Organize imports
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_analytics_impact.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from analytics.analytics_engine import AnalyticsEngine
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `exchange.domain.models.trade.Trade` imported but unused
+  --> tests\test_analytics_impact.py:10:42
+   |
+ 9 | from analytics.analytics_engine import AnalyticsEngine
+10 | from exchange.domain.models.trade import Trade
+   |                                          ^^^^^
+11 | from market_impact.market_impact import AlmgrenChriss, ImpactParams, MarketImpact
+   |
+help: Remove unused import: `exchange.domain.models.trade.Trade`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> tests\test_api.py:6:1
+  |
+5 | from decimal import Decimal
+6 | from typing import Any, Dict, List, Optional
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | import pytest
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> tests\test_api.py:6:1
+  |
+5 | from decimal import Decimal
+6 | from typing import Any, Dict, List, Optional
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | import pytest
+  |
+
+F401 [*] `typing.List` imported but unused
+ --> tests\test_api.py:6:31
+  |
+5 | from decimal import Decimal
+6 | from typing import Any, Dict, List, Optional
+  |                               ^^^^
+7 |
+8 | import pytest
+  |
+help: Remove unused import
+
+F401 [*] `typing.Optional` imported but unused
+ --> tests\test_api.py:6:37
+  |
+5 | from decimal import Decimal
+6 | from typing import Any, Dict, List, Optional
+  |                                     ^^^^^^^^
+7 |
+8 | import pytest
+  |
+help: Remove unused import
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> tests\test_api.py:32:12
+   |
+30 | def _make_deps() -> RestApiDeps:
+31 |     """Build an in-memory RestApiDeps for the test client."""
+32 |     state: Dict[str, Any] = {
+   |            ^^^^
+33 |         "orders": [],
+34 |         "cancelled": [],
+   |
+help: Replace with `dict`
+
+SIM105 Use `contextlib.suppress(SystemExit)` instead of `try`-`except`-`pass`
+  --> tests\test_cli.py:72:5
+   |
+70 |       # main() simply delegates to app(); smoke test it does not raise
+71 |       # in a headless context (it will try to parse sys.argv, which is empty).
+72 | /     try:
+73 | |         main()
+74 | |     except SystemExit:
+75 | |         # Typer calls sys.exit(0) on clean parse with no command
+76 | |         pass
+   | |____________^
+   |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(SystemExit): ...`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_config.py:3:1
+   |
+ 1 |   """Tests for the configuration system."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from decimal import Decimal
+ 6 | |
+ 7 | | from config.config_loader import (
+ 8 | |     AssetConfig,
+ 9 | |     LatencyConfig,
+10 | |     SimulationConfig,
+11 | |     default_config,
+12 | |     load_config,
+13 | |     write_default_config,
+14 | | )
+15 | | from latency.latency_models import LatencyProfile
+   | |_________________________________________________^
+   |
+help: Organize imports
+
+F401 [*] `exchange.domain.models.enums.OrderStatus` imported but unused
+  --> tests\test_domain_models.py:9:53
+   |
+ 7 | import pytest
+ 8 |
+ 9 | from exchange.domain.models.enums import OrderSide, OrderStatus, OrderType, TimeInForce
+   |                                                     ^^^^^^^^^^^
+10 | from exchange.domain.models.execution import Execution
+11 | from exchange.domain.models.order import Order
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderStatus`
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_exchange.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from exchange.core.exchange import Exchange, SymbolConfig
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `exchange.domain.models.enums.OrderStatus` imported but unused
+  --> tests\test_exchange.py:13:5
+   |
+11 |     MarketStatus,
+12 |     OrderSide,
+13 |     OrderStatus,
+   |     ^^^^^^^^^^^
+14 |     OrderType,
+15 | )
+   |
+help: Remove unused import
+
+F401 [*] `exchange.domain.models.enums.OrderType` imported but unused
+  --> tests\test_exchange.py:14:5
+   |
+12 |     OrderSide,
+13 |     OrderStatus,
+14 |     OrderType,
+   |     ^^^^^^^^^
+15 | )
+16 | from exchange.domain.models.order import Order
+   |
+help: Remove unused import
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_exchange_risk.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from exchange.core.exchange import Exchange, SymbolConfig
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `exchange.domain.models.enums.OrderStatus` imported but unused
+  --> tests\test_exchange_risk.py:10:67
+   |
+ 9 | from exchange.core.exchange import Exchange, SymbolConfig
+10 | from exchange.domain.models.enums import MarketStatus, OrderSide, OrderStatus
+   |                                                                   ^^^^^^^^^^^
+11 | from exchange.domain.models.order import Order
+12 | from risk.risk_engine import RiskEngine, RiskLimits
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderStatus`
+
+F841 Local variable `trades` is assigned to but never used
+  --> tests\test_exchange_risk.py:54:5
+   |
+52 |     for _ in range(5):
+53 |         ex.submit_order(Order.create_limit("AAPL", OrderSide.SELL, Decimal("1000"), Decimal("60"), "acc2"))
+54 |     trades = ex.submit_order(Order.create_market("AAPL", OrderSide.BUY, Decimal("1000"), "acc1"))
+   |     ^^^^^^
+55 |     # Move exceeds 10% from open (mid was 50), should halt
+56 |     assert ex.status in (MarketStatus.HALTED, MarketStatus.OPEN)
+   |
+help: Remove assignment to unused variable `trades`
+
+F401 [*] `exchange.domain.models.execution.Execution` imported but unused
+  --> tests\test_exchange_risk.py:93:50
+   |
+91 |     re.register_account("acc1", Decimal("1000"))  # small margin
+92 |     re.set_limits(RiskLimits(account_id="acc1", max_leverage=Decimal("4")))
+93 |     from exchange.domain.models.execution import Execution
+   |                                                  ^^^^^^^^^
+94 |     from exchange.domain.models.position import Position
+95 |     pos = Position(symbol="AAPL", quantity=Decimal("1000"), avg_price=Decimal("10"), market_price=Decimal("10"))
+   |
+help: Remove unused import: `exchange.domain.models.execution.Execution`
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_integration.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from analytics.analytics_engine import AnalyticsEngine
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `exchange.domain.models.enums.MarketStatus` imported but unused
+  --> tests\test_integration.py:11:42
+   |
+ 9 | from analytics.analytics_engine import AnalyticsEngine
+10 | from exchange.core.exchange import Exchange, SymbolConfig
+11 | from exchange.domain.models.enums import MarketStatus, OrderSide
+   |                                          ^^^^^^^^^^^^
+12 | from exchange.domain.models.order import Order
+13 | from risk.risk_engine import RiskEngine, RiskLimits
+   |
+help: Remove unused import: `exchange.domain.models.enums.MarketStatus`
+
+UP017 [*] Use `datetime.UTC` alias
+  --> tests\test_marketdata.py:28:38
+   |
+26 |         buy_account_id="acc",
+27 |         sell_account_id="acc",
+28 |         timestamp=ts or datetime.now(timezone.utc),
+   |                                      ^^^^^^^^^^^^
+29 |     )
+   |
+help: Convert to `datetime.UTC` alias
+
+UP017 [*] Use `datetime.UTC` alias
+  --> tests\test_marketdata.py:92:24
+   |
+90 | def test_vwap_window_expiry() -> None:
+91 |     md = MarketDataGenerator("AAPL")
+92 |     old = datetime.now(timezone.utc) - timedelta(minutes=10)
+   |                        ^^^^^^^^^^^^
+93 |     md.on_trade(_trade(Decimal("100"), Decimal("5"), ts=old))
+94 |     md.on_trade(_trade(Decimal("200"), Decimal("5")))
+   |
+help: Convert to `datetime.UTC` alias
+
+UP017 [*] Use `datetime.UTC` alias
+   --> tests\test_marketdata.py:102:24
+    |
+100 | def test_build_ohlcv_empty() -> None:
+101 |     md = MarketDataGenerator("AAPL")
+102 |     now = datetime.now(timezone.utc)
+    |                        ^^^^^^^^^^^^
+103 |     assert md.build_ohlcv(now, now + timedelta(minutes=1)) is None
+    |
+help: Convert to `datetime.UTC` alias
+
+UP017 [*] Use `datetime.UTC` alias
+   --> tests\test_marketdata.py:108:26
+    |
+106 | def test_build_ohlcv() -> None:
+107 |     md = MarketDataGenerator("AAPL")
+108 |     start = datetime.now(timezone.utc)
+    |                          ^^^^^^^^^^^^
+109 |     end = start + timedelta(minutes=1)
+110 |     md.on_trade(_trade(Decimal("100"), Decimal("2"), ts=start + timedelta(seconds=5)))
+    |
+help: Convert to `datetime.UTC` alias
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_matching.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from exchange.domain.models.enums import OrderSide, OrderType, TradeSide
+  |
+help: Remove unused import: `pytest`
+
+F401 [*] `exchange.domain.models.enums.OrderType` imported but unused
+  --> tests\test_matching.py:9:53
+   |
+ 7 | import pytest
+ 8 |
+ 9 | from exchange.domain.models.enums import OrderSide, OrderType, TradeSide
+   |                                                     ^^^^^^^^^
+10 | from exchange.domain.models.order import Order
+11 | from matching.matching_engine import MatchingEngine
+   |
+help: Remove unused import: `exchange.domain.models.enums.OrderType`
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> tests\test_matching_extra.py:6:1
+  |
+5 | from decimal import Decimal
+6 | from typing import List
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from exchange.domain.models.enums import OrderSide, TradeSide
+  |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> tests\test_matching_extra.py:18:19
+   |
+18 | def _collect() -> List[Execution]:
+   |                   ^^^^
+19 |     seen: List[Execution] = []
+20 |     return seen, lambda e: seen.append(e)
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> tests\test_matching_extra.py:19:11
+   |
+18 | def _collect() -> List[Execution]:
+19 |     seen: List[Execution] = []
+   |           ^^^^
+20 |     return seen, lambda e: seen.append(e)
+   |
+help: Replace with `list`
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_orderbook.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from exchange.domain.models.enums import OrderSide, OrderType
+  |
+help: Remove unused import: `pytest`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_property.py:3:1
+   |
+ 1 |   """Property-based tests for matching-engine invariants (hypothesis)."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from decimal import Decimal
+ 6 | |
+ 7 | | from hypothesis import given, settings, strategies as st
+ 8 | |
+ 9 | | from exchange.domain.models.enums import OrderSide
+10 | | from exchange.domain.models.order import Order
+11 | | from matching.matching_engine import MatchingEngine
+   | |___________________________________________________^
+   |
+help: Organize imports
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> tests\test_risk_extra.py:6:1
+  |
+5 | from decimal import Decimal
+6 | from typing import List
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from exchange.domain.models.enums import OrderSide
+  |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> tests\test_risk_extra.py:25:33
+   |
+25 | def _capture(re: RiskEngine) -> List:
+   |                                 ^^^^
+26 |     alerts: List = []
+27 |     re._on_alert = lambda a: alerts.append(a)
+   |
+help: Replace with `list`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> tests\test_risk_extra.py:26:13
+   |
+25 | def _capture(re: RiskEngine) -> List:
+26 |     alerts: List = []
+   |             ^^^^
+27 |     re._on_alert = lambda a: alerts.append(a)
+28 |     return alerts
+   |
+help: Replace with `list`
+
+F401 [*] `decimal.Decimal` imported but unused
+ --> tests\test_simulation.py:5:21
+  |
+3 | from __future__ import annotations
+4 |
+5 | from decimal import Decimal
+  |                     ^^^^^^^
+6 |
+7 | from config.config_loader import default_config
+  |
+help: Remove unused import: `decimal.Decimal`
+
+B011 Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`
+  --> tests\test_simulation.py:47:16
+   |
+45 |     try:
+46 |         _build_strategy(bad, "AAPL", "acc-1")
+47 |         assert False, "expected ValueError"
+   |                ^^^^^
+48 |     except ValueError:
+49 |         pass
+   |
+help: Replace `assert False`
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> tests\test_strategies.py:6:1
+  |
+5 | from decimal import Decimal
+6 | from typing import List
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | import pytest
+  |
+
+F401 [*] `pytest` imported but unused
+  --> tests\test_strategies.py:8:8
+   |
+ 6 | from typing import List
+ 7 |
+ 8 | import pytest
+   |        ^^^^^^
+ 9 |
+10 | from exchange.domain.models.enums import OrderSide
+   |
+help: Remove unused import: `pytest`
+
+F401 [*] `strategies.base_strategy.BaseStrategy` imported but unused
+  --> tests\test_strategies.py:13:38
+   |
+11 | from exchange.domain.models.order import Order
+12 | from strategies.arbitrage import ArbitrageStrategy
+13 | from strategies.base_strategy import BaseStrategy, StrategyContext
+   |                                      ^^^^^^^^^^^^
+14 | from strategies.market_maker import (
+15 |     AdaptiveSpreadMarketMaker,
+   |
+help: Remove unused import: `strategies.base_strategy.BaseStrategy`
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> tests\test_strategies.py:44:20
+   |
+44 | def _sides(orders: List[Order]) -> set:
+   |                    ^^^^
+45 |     return {o.side for o in orders}
+   |
+help: Replace with `list`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_strategies_latency.py:3:1
+   |
+ 1 |   """Tests for trading strategies and latency simulation."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from decimal import Decimal
+ 6 | |
+ 7 | | import pytest
+ 8 | |
+ 9 | | from latency.latency_models import LatencyModel, LatencyProfile, LatencySimulator
+10 | | from strategies.arbitrage import ArbitrageStrategy
+11 | | from strategies.base_strategy import StrategyContext
+12 | | from strategies.market_maker import (
+13 | |     AdaptiveSpreadMarketMaker,
+14 | |     InventoryMarketMaker,
+15 | |     MarketMaker,
+16 | | )
+17 | | from strategies.mean_reversion import MeanReversionStrategy
+18 | | from strategies.momentum import MomentumStrategy
+19 | | from strategies.random_trader import RandomTrader
+20 | | from strategies.vwap_twap import TWAPStrategy, VWAPStrategy
+   | |___________________________________________________________^
+   |
+help: Organize imports
+
+F401 [*] `pytest` imported but unused
+ --> tests\test_strategies_latency.py:7:8
+  |
+5 | from decimal import Decimal
+6 |
+7 | import pytest
+  |        ^^^^^^
+8 |
+9 | from latency.latency_models import LatencyModel, LatencyProfile, LatencySimulator
+  |
+help: Remove unused import: `pytest`
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> tests\test_strategies_latency.py:24:16
+   |
+23 |   def _ctx(**kw) -> StrategyContext:
+24 |       defaults = dict(
+   |  ________________^
+25 | |         symbol="AAPL", best_bid=Decimal("99.99"), best_ask=Decimal("100.01"),
+26 | |         mid_price=Decimal("100.00"), spread=Decimal("0.02"), last_price=Decimal("100.00"),
+27 | |         inventory=Decimal("0"), cash=Decimal("1_000_000"),
+28 | |     )
+   | |_____^
+29 |       defaults.update(kw)
+30 |       return StrategyContext(**defaults)
+   |
+help: Rewrite as a literal
+
+F841 Local variable `bids` is assigned to but never used
+  --> tests\test_strategies_latency.py:73:5
+   |
+71 |     s = InventoryMarketMaker("AAPL", "acc1", spread=Decimal("0.02"), inventory_limit=Decimal("1000"))
+72 |     orders = s.on_tick(_ctx(inventory=Decimal("500")))
+73 |     bids = [o for o in orders if o.side.value == "BUY"]
+   |     ^^^^
+74 |     asks = [o for o in orders if o.side.value == "SELL"]
+75 |     # Skew lowers ask (more eager to sell) -> ask below mid+spread
+   |
+help: Remove assignment to unused variable `bids`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_stress.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / from __future__ import annotations
+ 8 | |
+ 9 | | import time
+10 | |
+11 | | from decimal import Decimal
+12 | |
+13 | | from exchange.domain.models.enums import OrderSide
+14 | | from exchange.domain.models.order import Order
+15 | | from matching.matching_engine import MatchingEngine
+   | |___________________________________________________^
+   |
+help: Organize imports
+
+F401 [*] `dataclasses.field` imported but unused
+  --> websocket\ws_api.py:11:36
+   |
+10 | import asyncio
+11 | from dataclasses import dataclass, field
+   |                                    ^^^^^
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   |
+help: Remove unused import: `dataclasses.field`
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> websocket\ws_api.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | try:
+   |
+help: Import from `collections.abc`
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+  --> websocket\ws_api.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | try:
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+  --> websocket\ws_api.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | try:
+   |
+
+UP035 `typing.Set` is deprecated, use `set` instead
+  --> websocket\ws_api.py:13:1
+   |
+11 | from dataclasses import dataclass, field
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |
+15 | try:
+   |
+
+F401 [*] `typing.List` imported but unused
+  --> websocket\ws_api.py:13:41
+   |
+11 | from dataclasses import dataclass, field
+12 | from enum import Enum
+13 | from typing import Any, Callable, Dict, List, Optional, Set
+   |                                         ^^^^
+14 |
+15 | try:
+   |
+help: Remove unused import: `typing.List`
+
+UP042 Class StreamChannel inherits from both `str` and `enum.Enum`
+  --> websocket\ws_api.py:28:7
+   |
+28 | class StreamChannel(str, Enum):
+   |       ^^^^^^^^^^^^^
+29 |     """Available WebSocket channels."""
+   |
+help: Inherit from `enum.StrEnum`
+
+UP006 [*] Use `dict` instead of `Dict` for type annotation
+  --> websocket\ws_api.py:52:28
+   |
+51 |     def __init__(self) -> None:
+52 |         self._subscribers: Dict[StreamChannel, Set[Any]] = {
+   |                            ^^^^
+53 |             ch: set() for ch in StreamChannel
+54 |         }
+   |
+help: Replace with `dict`
+
+UP006 [*] Use `set` instead of `Set` for type annotation
+  --> websocket\ws_api.py:52:48
+   |
+51 |     def __init__(self) -> None:
+52 |         self._subscribers: Dict[StreamChannel, Set[Any]] = {
+   |                                                ^^^
+53 |             ch: set() for ch in StreamChannel
+54 |         }
+   |
+help: Replace with `set`
+
+UP037 [*] Remove quotes from type annotation
+  --> websocket\ws_api.py:55:22
+   |
+53 |             ch: set() for ch in StreamChannel
+54 |         }
+55 |         self._queue: "asyncio.Queue[WsMessage]" = asyncio.Queue()
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+56 |
+57 |     def subscribe(self, channel: StreamChannel, sink: Any) -> None:
+   |
+help: Remove quotes
+
+UP045 [*] Use `X | None` for type annotations
+   --> websocket\ws_api.py:99:29
+    |
+ 97 |     """
+ 98 |
+ 99 |     def __init__(self, hub: Optional[BroadcastHub] = None) -> None:
+    |                             ^^^^^^^^^^^^^^^^^^^^^^
+100 |         self.hub = hub or BroadcastHub()
+101 |         self._on_connect: Optional[Callable] = None
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> websocket\ws_api.py:101:27
+    |
+ 99 |     def __init__(self, hub: Optional[BroadcastHub] = None) -> None:
+100 |         self.hub = hub or BroadcastHub()
+101 |         self._on_connect: Optional[Callable] = None
+    |                           ^^^^^^^^^^^^^^^^^^
+102 |         self._on_disconnect: Optional[Callable] = None
+    |
+help: Convert to `X | None`
+
+UP045 [*] Use `X | None` for type annotations
+   --> websocket\ws_api.py:102:30
+    |
+100 |         self.hub = hub or BroadcastHub()
+101 |         self._on_connect: Optional[Callable] = None
+102 |         self._on_disconnect: Optional[Callable] = None
+    |                              ^^^^^^^^^^^^^^^^^^
+103 |
+104 |     async def handle_client(self, send_fn: Callable[[bytes], Any], channel: StreamChannel) -> Any:
+    |
+help: Convert to `X | None`
+
+Found 376 errors.
+[*] 297 fixable with the `--fix` option (25 hidden fixes can be enabled with the `--unsafe-fixes` option).

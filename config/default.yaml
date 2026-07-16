@@ -1,0 +1,74 @@
+exchange:
+  name: QuantX
+  status: PRE_OPEN
+  halt_on_circuit_breaker: true
+  auction_open: true
+  auction_close: true
+
+assets:
+  - symbol: AAPL
+    tick_size: 0.01
+    fee_rate: 0.0005
+    min_order_size: 1
+    price_precision: 2
+    maker_rebate: 0.0002
+    circuit_breaker_pct: 0.10
+  - symbol: BTC-USD
+    tick_size: 0.1
+    fee_rate: 0.001
+    min_order_size: 0.001
+    price_precision: 4
+    maker_rebate: 0.0005
+    circuit_breaker_pct: 0.15
+
+strategies:
+  - name: mm1
+    type: market_maker
+    symbol: AAPL
+    account_id: acc-1
+    enabled: true
+    params:
+      spread: 0.02
+      order_size: 100
+  - name: rand1
+    type: random
+    symbol: AAPL
+    account_id: acc-2
+    enabled: true
+    params:
+      order_size: 50
+
+risk:
+  - account_id: acc-1
+    max_position: 100000
+    max_gross_exposure: 1000000
+    max_leverage: 4
+    max_daily_loss: 50000
+    max_order_size: 50000
+    liquidation_threshold: 0.8
+  - account_id: acc-2
+    max_position: 50000
+    max_gross_exposure: 500000
+    max_leverage: 2
+    max_daily_loss: 25000
+    max_order_size: 25000
+    liquidation_threshold: 0.8
+
+latency:
+  network_mean_us: 250.0
+  network_jitter_us: 50.0
+  exchange_mean_us: 100.0
+  exchange_jitter_us: 25.0
+  matching_mean_us: 25.0
+  matching_jitter_us: 10.0
+  packet_loss_prob: 0.0
+  seed: 42
+
+dashboard:
+  enabled: true
+  host: 127.0.0.1
+  port: 8050
+  theme: dark
+  refresh_ms: 1000
+
+seed: 42

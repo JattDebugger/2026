@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  exchange:
+    build: .
+    command: uv run quantx run --config config/default.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+    environment:
+      - QUANTX_LOG_LEVEL=INFO
+
+  dashboard:
+    build: .
+    command: uv run quantx dashboard --host 0.0.0.0 --port 8050
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./config:/app/config
+
+  benchmark:
+    build: .
+    command: uv run quantx benchmark --orders 1000000
+    profiles:
+      - optional

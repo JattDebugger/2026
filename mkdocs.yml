@@ -1,0 +1,39 @@
+site_name: QuantX HFT Simulator
+site_description: Institutional-grade HFT Exchange Simulator
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - API Reference: api.md
+  - Developer Guide: developer-guide.md
+  - Contribution Guide: contribution-guide.md
+  - Tutorial: tutorial.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - toc:
+      permalink: true
+
+plugins:
+  - search
